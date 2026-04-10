@@ -1,0 +1,192 @@
+{% load static %}
+<style>
+    .footer {
+    background: linear-gradient(135deg, #1a1a1a, #0d0d0d);
+    color: #ccc;
+    padding: 50px 0 25px;
+    margin-top: 60px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);  /* 5 even columns */
+    gap: 30px 40px;
+    margin-bottom: 30px;
+}
+
+.footer-column {
+    display: flex;
+    flex-direction: column;
+}
+.footer-logo {
+    display: flex;
+    flex-direction: column;      /* Vertical stack */
+    align-items: center;         /* Center both horizontally */
+    gap: 8px;
+    text-align: center;
+}
+
+.footer-logo img {
+    width: 40px;
+    height: 40px;
+}
+
+.footer-logo span {
+    font-size: 15px;
+    font-weight: 700;
+    color: #4CAF50;
+    line-height: 1.2;
+}
+
+.footer-column h6 {
+    font-size: 16px;
+    color: #dee9de;
+    margin-bottom: 15px;
+    font-weight: 700;
+}
+
+.footer-column ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-column li {
+    margin-bottom: 8px;
+}
+
+.footer-column a {
+    color: #ccc;
+    text-decoration: none;
+    font-size: 14px;
+    transition: color 0.3s;
+}
+
+.footer-column a:hover {
+    color: #4CAF50;
+}
+
+.social-icons {
+    display: flex;
+    gap: 15px;
+    margin-top: 10px;
+}
+
+.social-icons a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 50%;
+    color: #ccc;
+    font-size: 18px;
+    transition: all 0.3s;
+}
+
+.social-icons a:hover {
+    background: #4CAF50;
+    color: white;
+    transform: translateY(-2px);
+}
+
+.footer-bottom {
+    border-top: 1px solid #333;
+    padding-top: 25px;
+    text-align: center;
+}
+
+.footer-bottom p {
+    margin: 0;
+    color: #f2dfdf;
+    font-size: 16px;
+}
+.location-pin {
+    color: #e74c3c !important;     /* Red color */
+    font-size: 14px;
+    margin-left: 6px;
+    vertical-align: middle;
+}
+
+.footer-column ul li {
+    margin-bottom: 6px;
+    line-height: 1.4;
+}
+.support-column .support-list {
+    display: block;              /* Single column, no flex */
+}
+
+.support-column span {
+    display: block;              /* Each line separate */
+    margin-bottom: 6px;
+    font-size: 13px;
+    color: #ccc;
+    line-height: 1.4;
+}
+
+.support-column span:last-child {
+    margin-bottom: 0;
+}
+</style>
+<footer class="footer">
+    <div class="container">
+        <div class="footer-grid">
+            <!-- Logo Column -->
+            <div class="footer-column logo-column">
+                <div class="footer-logo">
+                    <img src="{% static 'images/logo.png' %}" alt="Logo">
+                    <span>Delivery Partner</span>
+                </div>
+            </div>
+            
+            <!-- Home Column -->
+            <div class="footer-column">
+                <h6>Home</h6>
+                <ul>
+                    <li> <a href="{% url 'products' %}" >Shop Now</a></li>
+                    <li><a href="{% url 'categories' %}" >Categories</a></li>
+                    <li>   <a href="{% url 'contact' %}">Contact us</a></li>
+                    <li><a href="{% url 'about' %}">About us</a></li>
+                </ul>
+            </div>
+            
+            <!-- Services Column -->
+            <div class="footer-column">
+                <h6>Services</h6>
+                <ul>
+                    <li><a href="#">Customer Service</a></li>
+                    <li><a href="#">My account</a></li>
+                    <li><a href="#">Return</a></li>
+                    <li><a href="#">FAQ</a></li>
+                </ul>
+            </div>
+            
+     <!-- Customer Support Column -->
+     <div class="footer-column">
+                <h6>Customer Support:</h6>
+                <ul>
+                    <li>Support@Deliverypartner.in</li>
+                    <li>+91 1800-202-2020</li>
+                    <li>Ecorn Technologies Pvt Ltd.</li>
+                    <li>#45, Bengalaru, India <i class="fas fa-map-marker-alt location-pin"></i></li>
+                </ul>
+            </div>
+
+            
+            <!-- Follow Us Column -->
+            <div class="footer-column social-column">
+                <h6>Follow Us</h6>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div> 
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2023 ECOM DELIVERY PARTNER. All rights reserved.</p>
+        </div>
+    </div>
+</footer>

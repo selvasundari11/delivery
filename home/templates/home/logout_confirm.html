@@ -1,0 +1,110 @@
+{% load static %}
+{% include 'home/header.html' %}
+ <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap');
+
+    body {
+        font-family: 'Poppins', sans-serif;
+        background-color: #fcfcfc;
+    }
+
+    .account-wrapper {
+        display: flex;
+        gap: 50px;
+        max-width: 1100px;
+        margin: 60px auto;
+        align-items: flex-start;
+    }
+
+    /* Sidebar - Matching previous style */
+    .sidebar {
+        background-color: #d1d1d1;
+        padding: 40px 20px;
+        border-radius: 15px 15px 0 0;
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+        width: 380px;
+    }
+
+    .sidebar-btn {
+        background-color: #ffffff;
+        color: #000;
+        text-decoration: none;
+        padding: 12px 20px;
+        border-radius: 8px;
+        font-size: 22px;
+        text-align: center;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+
+    .sidebar-btn.active {
+        background-color: #59b15d !important;
+        color: white !important;
+    }
+
+    /* Logout Content Area */
+    .logout-content {
+        flex-grow: 1;
+        padding-top: 50px;
+        text-align: left; /* Aligned left as per screenshot */
+    }
+
+    .logout-content h2 {
+        font-size: 28px;
+        font-weight: 600;
+        color: #000;
+        margin-bottom: 30px;
+    }
+
+    .logout-content p {
+        font-size: 24px;
+        font-weight: 400;
+        color: #333;
+        margin-bottom: 60px;
+    }
+
+    /* Green "Yes Logout" Button */
+    .btn-yes-logout {
+        background-color: #59b15d;
+        color: white;
+        font-size: 26px;
+        font-weight: 500;
+        padding: 15px 50px;
+        border-radius: 10px;
+        border: none;
+        text-decoration: none;
+        display: inline-block;
+        transition: background 0.3s;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    .btn-yes-logout:hover {
+        background-color: #4ca150;
+    }
+</style>
+
+<div class="account-wrapper">
+    <div class="sidebar">
+        <a href="{% url 'account_mgmt' %}" class="sidebar-btn">Personal Information</a>
+        <a href="{% url 'password_manager' %}" class="sidebar-btn">Password Manager</a>
+        <a href="{% url 'my_order' %}" class="sidebar-btn">My Order</a>
+        <a href="#" class="sidebar-btn">Invoice</a>
+        <a href="{% url 'logout_confirm' %}" class="sidebar-btn active">Logout</a>
+    </div>
+
+    <div class="logout-content">
+        <h2>Log Out</h2>
+        <p>Are you sure, you want to log out?</p>
+        
+        <form action="{% url 'logout_action' %}" method="POST">
+            {% csrf_token %}
+            <button type="submit" class="btn-yes-logout">Yes Logout</button>
+        </form>
+    </div>
+</div>
+
+{% include 'home/footer.html' %}

@@ -1,0 +1,283 @@
+{% load static %} 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stationary Categories</title>
+
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+
+<body>
+ <!-- HEADER - Include your header.html -->
+    {% include 'home/header.html' %}
+
+    <!-- MAIN CONTENT -->
+    <main class="container">
+
+        <h1 style="text-align:center; margin: 40px 0 20px; ">
+            Stationary Categories Products
+        </h1>
+
+        <!-- PRODUCT GRID -->
+        <div class="product-grid">
+
+            <!-- CORRECT Product 1 Structure -->
+
+    <div class="product-card">
+       
+
+    <i class="fa fa-heart heart-icon"></i>
+    <p class="offer">25% Big Offer Coming Soon</p>
+    <h4>INK BLUE PEN</h4>
+    <div class="img-container">
+        <a href="{% url 'product_detail_static' %}">
+    <img src="{% static 'images/inkpen.jpg' %}" alt="Fruits" style="cursor: pointer;">
+</a>
+    </div>
+    <div class="price">
+        <span class="dollar">Price: $</span>
+        <span class="amount">29</span>
+        <span class="cart-icon"><i class="fas fa-cart-shopping"></i></span>
+    </div>
+    <div class="card-footer">
+             <a href="{% url 'cart' %}" style="text-decoration: none;">
+    <button class="shop-now-btn">Shop now</button>
+</a>
+        <div class="avatar-group">
+            <img src="{% static 'images/rating.jpg' %}" class="single-avatar" alt="user">
+            <span class="plus-icon">+</span>
+        </div>
+    </div>  
+</div>    
+      <!-- Product 2 -->
+            <div class="product-card">
+                <i class="fa fa-heart heart-icon"></i>
+                <p class="offer">25% Big Offer Coming Soon</p>
+             
+                <h4>Marker Combo Sets</h4>
+                <div class="img-container">
+                    <img src="{% static 'images/marker.jpg' %}" alt="Golden Pen">
+                </div>
+
+
+                <div class="price">
+                    <span class="dollar">Price: $</span>
+                    <span class="amount">29</span>
+                    <span class="cart-icon"><i class="fas fa-cart-shopping"></i></span>
+                </div>
+
+                 <div class="card-footer">
+        <a href="{% url 'cart' %}" style="text-decoration: none;">
+    <button class="shop-now-btn">Shop now</button>
+</a>
+        <div class="avatar-group">
+            <img src="{% static 'images/rating.jpg' %}" class="single-avatar" alt="user">
+            <span class="plus-icon">+</span>
+        </div>
+    </div>
+</div>
+
+            <!-- Product 3 -->
+            <div class="product-card">
+                <i class="fa fa-heart heart-icon"></i>
+                <p class="offer">25% Big Offer Coming Soon</p>
+             
+                <h4>INK GOLDEN PEN</h4>
+                <div class="img-container">
+                    <img src="{% static 'images/goldenpen.jpg' %}" alt="Golden Pen">
+                </div>
+
+
+                <div class="price">
+                    <span class="dollar">Price: $</span>
+                    <span class="amount">29</span>
+                    <span class="cart-icon"><i class="fas fa-cart-shopping"></i></span>
+                </div>
+
+                 <div class="card-footer">
+         <a href="{% url 'cart' %}" style="text-decoration: none;">
+    <button class="shop-now-btn">Shop now</button>
+</a>
+        <div class="avatar-group">
+            <img src="{% static 'images/rating.jpg' %}" class="single-avatar" alt="user">
+            <span class="plus-icon">+</span>
+        </div>
+    </div>
+</div>
+
+            <!-- Product 4 -->
+            <div class="product-card">
+                <i class="fa fa-heart heart-icon"></i>
+                <p class="offer">25% Big Offer Coming Soon</p>
+               <h4>Office File Combo Set</h4>
+                <div class="img-container">
+                    <img src="{% static 'images/file.png' %}" alt="Office file set">
+                </div>
+
+               
+
+                <div class="price">
+                    <span class="dollar">Price: $</span>
+                    <span class="amount">29</span>
+                    <span class="cart-icon"><i class="fas fa-cart-shopping"></i></span>
+                </div>
+
+                <div class="card-footer">
+          <a href="{% url 'cart' %}" style="text-decoration: none;">
+    <button class="shop-now-btn">Shop now</button>
+</a>
+        <div class="avatar-group">
+            <img src="{% static 'images/rating.jpg' %}" class="single-avatar" alt="user">
+            <span class="plus-icon">+</span>
+        </div>
+    </div>
+</div>
+
+            <!-- Product 5 -->
+            <div class="product-card">
+                <i class="fa fa-heart heart-icon"></i>
+                <p class="offer">25% Big Offer Coming Soon</p>
+             <h4>Ruled / Unruled Notebooks</h4>
+                <div class="img-container">
+                    <img src="{% static 'images/notebook.png' %}" alt="Note books">
+                </div>
+
+                
+
+                <div class="price">
+                    <span class="dollar">Price: $</span>
+                    <span class="amount">29</span>
+                    <span class="cart-icon"><i class="fas fa-cart-shopping"></i></span>
+                </div>
+
+                 <div class="card-footer">
+           <a href="{% url 'cart' %}" style="text-decoration: none;">
+    <button class="shop-now-btn">Shop now</button>
+</a>
+        <div class="avatar-group">
+            <img src="{% static 'images/rating.jpg' %}" class="single-avatar" alt="user">
+            <span class="plus-icon">+</span>
+        </div>
+    </div>
+</div>
+
+            <!-- Product 6 -->
+            <div class="product-card">
+                <i class="fa fa-heart heart-icon"></i>
+                <p class="offer">25% Big Offer Coming Soon</p>
+             <h4>Graph Sheets</h4>
+                <div class="img-container">
+                    <img src="{% static 'images/graph.png' %}" alt="Graph Sheets">
+                </div>
+
+                
+
+                <div class="price">
+                    <span class="dollar">Price: $</span>
+                    <span class="amount">29</span>
+                    <span class="cart-icon"><i class="fas fa-cart-shopping"></i></span>
+                </div>
+
+                <div class="card-footer">
+          <a href="{% url 'cart' %}" style="text-decoration: none;">
+    <button class="shop-now-btn">Shop now</button>
+</a>
+        <div class="avatar-group">
+            <img src="{% static 'images/rating.jpg' %}" class="single-avatar" alt="user">
+            <span class="plus-icon">+</span>
+        </div>
+    </div>
+</div>
+
+            <!-- Product 7 -->
+            <div class="product-card">
+                <i class="fa fa-heart heart-icon"></i>
+                <p class="offer">25% Big Offer Coming Soon</p>
+                <h4>Mechanical Pencil Sets</h4>
+                <div class="img-container">
+                    <img src="{% static 'images/pencil.jpg' %}" alt="Mechanical Pencil">
+                </div>
+
+             
+
+                <div class="price">
+                    <span class="dollar">Price: $</span>
+                    <span class="amount">29</span>
+                    <span class="cart-icon"><i class="fas fa-cart-shopping"></i></span>
+                </div>
+
+                <div class="card-footer">
+          <a href="{% url 'cart' %}" style="text-decoration: none;">
+    <button class="shop-now-btn">Shop now</button>
+</a>
+        <div class="avatar-group">
+            <img src="{% static 'images/rating.jpg' %}" class="single-avatar" alt="user">
+            <span class="plus-icon">+</span>
+        </div>
+    </div>
+</div>
+
+          
+            <!-- Product 8 - FIXED -->
+<div class="product-card">
+    <i class="fa fa-heart heart-icon"></i>
+    <p class="offer">25% Big Offer Coming Soon</p>
+     <h4>Office Long Books</h4>
+    <div class="img-container">
+        <img src="{% static 'images/note.jpg' %}" alt="Notebook">
+    </div>
+   
+    <div class="price">
+        <span class="dollar">Price: $</span>
+        <span class="amount">29</span>
+        <span class="cart-icon"><i class="fas fa-cart-shopping"></i></span>
+    </div>
+    <div class="card-footer">
+         <a href="{% url 'cart' %}" style="text-decoration: none;">
+    <button class="shop-now-btn">Shop now</button>
+</a>
+        <div class="avatar-group">
+            <img src="{% static 'images/rating.jpg' %}" class="single-avatar" alt="user">
+            <span class="plus-icon">+</span>
+        </div>
+    </div>
+</div>
+            <!-- Product 9 -->
+            <div class="product-card">
+                <i class="fa fa-heart heart-icon"></i>
+                <p class="offer">25% Big Offer Coming Soon</p>
+                <h4>Courier Bags</h4>
+                <div class="img-container">
+                    <img src="{% static 'images/bag.jpg' %}" alt="Courier bags">
+                </div>
+
+              
+
+                <div class="price">
+                    <span class="dollar">Price: $</span>
+                    <span class="amount">29</span>
+                    <span class="cart-icon"><i class="fas fa-cart-shopping"></i></span>
+                </div>
+
+               <div class="card-footer">
+           <a href="{% url 'cart' %}" style="text-decoration: none;">
+    <button class="shop-now-btn">Shop now</button>
+</a>
+        <div class="avatar-group">
+            <img src="{% static 'images/rating.jpg' %}" class="single-avatar" alt="user">
+            <span class="plus-icon">+</span>
+        </div>
+    </div>
+</div>
+
+    </main>
+
+   
+ <!-- FOOTER - Include your footer.html -->
+    {% include 'home/footer.html' %}
+</body>
+</html>

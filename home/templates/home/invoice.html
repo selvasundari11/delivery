@@ -1,0 +1,163 @@
+{% load static %}
+{% include 'home/header.html' %}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+    .invoice-container {
+    max-width: 900px;
+    margin: 40px auto;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Top White Row Styles */
+.white-card {
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 40px;
+    margin-bottom: 15px;
+    border: 1px solid #eee;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.white-card img { width: 60px; height: 60px; object-fit: contain; }
+.p-name { font-weight: 700; font-size: 18px; flex: 1; margin-left: 30px; }
+.p-date { color: #333; font-weight: 500; }
+.p-price { font-weight: 800; font-size: 18px; margin-left: 50px; }
+
+/* Bottom Green Box Styles */
+.billing-summary-box {
+    background-color: #4CAF50; /* Exact green from Screenshot 83 */
+    color: white;
+    border-radius: 20px;
+    padding: 30px 50px;
+    margin-top: 30px;
+}
+
+.billing-summary-box h3 {
+    text-align: center;
+    font-size: 18px;
+    letter-spacing: 1px;
+    margin-bottom: 30px;
+}
+
+.billing-header {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    font-size: 14px;
+    opacity: 0.9;
+    padding-bottom: 10px;
+    text-align: center;
+}
+
+.billing-item {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    align-items: center;
+    padding: 15px 0;
+    border-top: 1px solid rgba(255,255,255,0.2);
+    text-align: center;
+    color:black;
+}
+
+.item-info { display: flex; font-weight: 700;color:black;align-items: center; gap: 20px; text-align: left; }
+.small-img { width: 50px; height: 50px; background: white; border-radius: 10px; padding: 5px; color:black;}
+.bold-text { font-weight: 700; font-size: 17px;color:black; }
+
+hr { border: none; border-top: 1px solid rgba(255,255,255,0.4); margin: 20px 0; }
+
+.footer-row, .total-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 5px 0;
+    font-size: 16px;
+    font-weight: 500;
+    color:black;
+}
+
+.total-row {
+    font-size: 24px;
+    font-weight: 800;
+    margin-top: 15px;
+    color:white;
+}
+</style>
+<div class="invoice-container">
+    <div class="product-list-section">
+        <div class="invoice-row white-card">
+            <img src="{% static 'images/inkpen.jpg' %}" alt="Pen">
+            <span class="p-name">Ashirvaad Attaas</span>
+            <span class="p-date">22 July 2025</span>
+            <span class="p-price">$29</span>
+        </div>
+        <div class="invoice-row white-card">
+            <img src="{% static 'images/fruits-vegetables.jpg' %}" alt="Fruits">
+            <span class="p-name">Fresh Bananana</span>
+            <span class="p-date">22 July 2025</span>
+            <span class="p-price">$29</span>
+        </div>
+        <div class="invoice-row white-card">
+            <img src="{% static 'images/gift-combo.jpg' %}" alt="Cabbage">
+            <span class="p-name">Cabbage</span>
+            <span class="p-date">22 July 2025</span>
+            <span class="p-price">$29</span>
+        </div>
+    </div>
+
+    <div class="billing-summary-box">
+        <h3>INVOICE BILL FOR YOUR PRODUCTS</h3>
+        
+        <div class="billing-header">
+            <span>Product Name</span>
+            <span>Delivered date</span>
+            <span>Product Amount</span>
+        </div>
+
+        <div class="billing-item">
+            <div class="item-info">
+                <img src="{% static 'images/inkpen.jpg' %}" class="small-img">
+                <span class="bold-text">Ashirvaad Attaas</span>
+            </div>
+            <span>22 July 2025</span>
+            <span class="bold-text">$29</span>
+        </div>
+
+        <div class="billing-item">
+            <div class="item-info">
+                <img src="{% static 'images/fruits-vegetables.jpgg' %}" class="small-img">
+                <span class="bold-text">Fresh Bananana</span>
+            </div>
+            <span>22 July 2025</span>
+            <span class="bold-text">$29</span>
+        </div>
+
+        <div class="billing-item">
+            <div class="item-info">
+                <img src="{% static 'images/gift-combo.jpg' %}" class="small-img">
+                <span class="bold-text">Cabbage</span>
+            </div>
+            <span>22 July 2025</span>
+            <span class="bold-text">$29</span>
+        </div>
+
+        <hr>
+
+        <div class="billing-footer">
+            <div class="footer-row">
+                <span>Shipping fee</span>
+                <span>$00.0</span>
+            </div>
+            <div class="footer-row">
+                <span>Tax fee</span>
+                <span>$10</span>
+            </div>
+            <div class="total-row">
+                <span>TOTAL</span>
+                <span>$97</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% include 'home/footer.html' %}

@@ -1,0 +1,589 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delivery Partner</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+<header class="topbar">
+    <div class="container nav-main">
+        <div class="logo">
+            <img src="{% static 'images/logo.png' %}" alt="Logo">
+            <span>Delivery Partner</span>
+        </div>
+
+  <nav class="menu">
+           <a href="{% url 'home' %}">Home</a>
+           <a href="{% url 'products' %}" >Shop Now</a>
+           <a href="{% url 'categories' %}" >Categories</a>
+           <a href="{% url 'blog' %}">Blogs</a> 
+           <a href="{% url 'contact' %}">Contact us</a>
+           <a href="{% url 'about' %}">About us</a>
+        </nav>
+
+        <div class="register-section">
+          <div id="auth-section">
+    <a href="#" class="register-free-btn" id="regBtn">Register Free</a>
+
+    <div id="userProfileContent" style="display: none;">
+        <div class="icon-group">
+            <div class="notification-wrapper">
+    <a href="#" class="icon-circle" id="bellIcon">
+        <i class="fa-solid fa-bell"></i>
+    </a>
+
+    <div class="notif-popup" id="notifPopup">
+        <div class="notif-header">
+            <i class="fa-solid fa-circle-check"></i> Order Delivered
+            <span class="close-notif">&times;</span>
+        </div>
+        <div class="notif-body">
+            <p>"Your order has been delivered successfully!"</p>
+            <p>Delivered! Hope you enjoy your purchase.</p>
+            <p>Order Completed! Thank you for shopping with us.</p>
+        </div>
+    </div>
+</div>
+            <a href="{% url 'cart' %}" class="icon-circle">
+    <i class="fa-solid fa-cart-shopping"></i>
+</a>
+   <a href="{% url 'wishlist' %}" class="icon-circle">
+    <i class="fa-solid fa-heart"></i>
+</a>
+   <a href="{% url 'query_page' %}" class="icon-circle">
+    <i class="fa-solid fa-headset"></i>
+</a>
+        </div>
+            
+            <div class="user-profile">
+                <div class="user-info">
+                    <img src="{% static 'images/david.jpg' %}" alt="David" class="profile-mid-img">
+                    <span class="user-name">David.R</span>
+                    <span class="user-email">David@gmail.com</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div> 
+
+{% comment %} register modal {% endcomment %}
+            <div class="modal-overlay" id="registerModal">
+    <div class="modal-container">
+        <button class="close-modal" id="closeModal">&times;</button>
+
+        <div class="modal-left">
+            <h2>Register Free !</h2>
+            <form>
+                <div class="input-group">
+                    <input type="email" placeholder="Enter your e-mail">
+                </div>
+                <div class="input-group">
+                    <input type="password" placeholder="Password">
+                </div>
+                
+                <div class="login-row">
+                    <button type="submit" class="login-submit">Login</button>
+                    <a href="#" class="forgot-pass">Forget your password?</a>
+                </div>
+
+                <div class="divider">
+                    <span>Sign Up Using</span>
+                </div>
+
+                <div class="social-login">
+                    <a href="#"><img src="{% static 'images/google.png' %}" alt="Google"></a>
+                    <a href="#"><img src="{% static 'images/facebook.png' %}" alt="FB"></a>
+                    <a href="#"><img src="{% static 'images/instragram.jpeg' %}" alt="Insta"></a>
+                    <a href="#"><img src="{% static 'images/twitter.jpeg' %}" alt="Twitter"></a>
+                </div>
+
+                <p class="signup-link">Don't have an account ? <a href="#">Create New Account</a></p>
+            </form>
+        </div>
+
+        <div class="modal-right">
+            <img src="{% static 'images/registerfree.jpg' %}" alt="Delivery Illustration">
+            <div class="pulsing-circle"></div>
+        </div>
+    </div>
+</div>
+        </div>
+    </div>
+{% comment %} success page {% endcomment %}
+<div class="success-wrapper" id="successScreen">
+    <div class="success-container">
+       <img src="{% static 'images/success.jpg' %}" alt="Success" class="bg-image">
+        <div class="overlay-content">
+            <div class="white-circle"></div>
+            <div class="success-badge">Login Successfully</div>
+        </div>
+    </div>
+</div>
+
+    <div class="container search-row-centered">
+        <form method="get" action="" class="search-form-pill">
+            <input type="text" name="q" placeholder="Search Products" value="{{ query }}">
+            <button type="submit"><i class="fa-solid fa-magnifying-glass"></i></button>
+        </form>
+    </div>
+</header>
+    <main>
+        <section class="hero container">
+            <div class="hero-text">
+                <h1>Superfast Delivery<br>Super Easy Life.</h1>
+                <p>Your trusted and grocery store for quick, easy, and reliable shopping. Freshness delivered within minutes.</p>
+                   <div class="order-row">
+            <a href="#" class="order-btn">Order Now</a>
+            <div class="ratings">
+                <img src="{% static 'images/rating.jpg' %}" alt="Rating">
+                <span>4.9k Ratings+ <br>Trusted by 50k customers</span>
+            </div>
+        </div>
+    </div>
+   <div class="hero-image">
+        <img src="{% static 'images/hero.jpg' %}" alt="Delivery rider">
+    </div>
+                
+</div>
+        </section>
+
+        <section class="features container">
+            <h2>Everything You Need in a Delivery Partner</h2>
+            <p>Order in seconds, delivered in minutes. Your daily needs, <br>solved instantly.</p>
+
+            <div class="feature-grid">
+                <div class="card">
+                    <div class="icon">✓</div>
+                    <h3>Browse Your Essentials</h3>
+                    <p>Explore groceries, snacks, fruits, <br>veggies, and daily needs — all<br> organized for quick access.</p>
+                </div>
+                <div class="card">
+                    <div class="icon">🛒</div>
+                    <h3>Add to Cart Instantly</h3>
+                    <p>Select items with one tap and <br>review your cart anytime.</p>
+                </div>
+                <div class="card">
+                    <div class="icon">🔒</div>
+                    <h3>Secure & Fast Payment</h3>
+                    <p>Pay with UPI, Wallet, Card, or <br> choose Cash on Delivery.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="categories container">
+    <h2>Popular Categories</h2>
+
+    {% if no_results %}
+        <p class="no-results">No search results found for "{{ query }}"</p>
+    {% endif %}
+
+    <div class="category-grid">
+        <div class="category-item">
+            <div class="category-img" style="background-image: url('{% static 'images/gift-combo.jpg' %}');"></div>
+            <p>Gift Combo</p>
+        </div>
+        <div class="category-item">
+            <div class="category-img" style="background-image: url('{% static 'images/fruits-vegetables.jpg' %}');"></div>
+            <p>Fruits & Vegetables</p>
+        </div>
+        <div class="category-item">
+            <div class="category-img" style="background-image: url('{% static 'images/dairy-breakfast.jpg' %}');"></div>
+            <p>Dairy & Breakfast</p>
+        </div>
+        <div class="category-item">
+            <div class="category-img" style="background-image: url('{% static 'images/electronics-accessories.jpg' %}');"></div>
+            <p>Electronics & Accessories</p>
+        </div>
+    </div>
+</section>
+<!-- Trending Products Section -->
+<section class="trending container">
+    <div class="trending-header">
+        <h3>🔥 Trending Products Today</h3>
+    </div>
+    
+    <div class="products-slider">
+        <!-- LEFT Product Card - 6 slides -->
+        <div class="product-card slider-left">
+            <div class="slide active" data-index="0">
+                <div class="product-image"><img src="{% static 'images/carrot.jpg' %}" alt="carrot"></div>
+                <div class="product-details">
+                       <div class="price">
+    <span class="dollar"> Price : $</span>
+    <span class="amount">29</span>
+    <span class="cart-icon">
+        <i class="fas fa-cart-shopping"></i>
+    </span>
+</div>
+                    <div class="offer">25% Big offer coming soon</div>
+                    <div class="product-name">carrot</div>
+                </div>
+                <button class="shop-btn">Shop Now</button>
+            </div>
+            <div class="slide" data-index="1">
+                <div class="product-image"><img src="{% static 'images/fruits.jpg' %}" alt="Fruits"></div>
+                <div class="product-details">
+                         <div class="price">
+    <span class="dollar"> Price : $</span>
+    <span class="amount">29</span>
+    <span class="cart-icon">
+        <i class="fas fa-cart-shopping"></i>
+    </span>
+</div>
+                    <div class="offer">25% Big offer coming soon</div>
+                    <div class="product-name">Fruits and Vegetables</div>
+                </div>
+                <button class="shop-btn">Shop Now</button>
+            </div>
+            <div class="slide" data-index="2">
+                <div class="product-image"><img src="{% static 'images/electronics-accessories.jpg' %}" alt="Electronics"></div>
+                <div class="product-details">
+                        <div class="price">
+    <span class="dollar"> Price : $</span>
+    <span class="amount">29</span>
+    <span class="cart-icon">
+        <i class="fas fa-cart-shopping"></i>
+    </span>
+</div>
+                    <div class="offer">25% Big offer coming soon</div>
+                    <div class="product-name">Electronics & Accessories</div>
+                </div>
+                <button class="shop-btn">Shop Now</button>
+            </div>
+            <div class="slide" data-index="3">
+                <div class="product-image"><img src="{% static 'images/gift-combo.jpg' %}" alt="Gift"></div>
+                <div class="product-details">
+                        <div class="price">
+    <span class="dollar"> Price : $</span>
+    <span class="amount">29</span>
+    <span class="cart-icon">
+        <i class="fas fa-cart-shopping"></i>
+    </span>
+</div>
+                    <div class="offer">25% Big offer coming soon</div>
+                    <div class="product-name">Gift Combo</div>
+                </div>
+                <button class="shop-btn">Shop Now</button>
+            </div>
+            <div class="slide" data-index="4">
+                <div class="product-image"><img src="{% static 'images/airpod.jpg' %}" alt="Airpod"></div>
+                <div class="product-details">
+                        <div class="price">
+    <span class="dollar"> Price : $</span>
+    <span class="amount">29</span>
+    <span class="cart-icon">
+        <i class="fas fa-cart-shopping"></i>
+    </span>
+</div>
+                    <div class="offer">25% Big offer coming soon</div>
+                    <div class="product-name">Airpod Brand</div>
+                </div>
+                <button class="shop-btn">Shop Now</button>
+            </div>
+            <div class="slide" data-index="5">
+                <div class="product-image"><img src="{% static 'images/inkpen.jpg' %}" alt="Pen"></div>
+                <div class="product-details">
+         <div class="price">
+    <span class="dollar"> Price : $</span>
+    <span class="amount">29</span>
+    <span class="cart-icon">
+        <i class="fas fa-cart-shopping"></i>
+    </span>
+</div>
+                    <div class="offer">25% Big offer coming soon</div>
+                    <div class="product-name">Ink Blue Pen</div>
+                </div>
+                <button class="shop-btn">Shop Now</button>
+            </div>
+        </div>
+
+        <!-- RIGHT Product Card - 6 slides -->
+        <div class="product-card slider-right">
+            <div class="slide active" data-index="0">
+                <div class="product-image"><img src="{% static 'images/airpods.jpg' %}" alt="Grocery"></div>
+                <div class="product-details">
+                        <div class="price">
+    <span class="dollar"> Price : $</span>
+    <span class="amount">29</span>
+    <span class="cart-icon">
+        <i class="fas fa-cart-shopping"></i>
+    </span>
+</div>
+                    <div class="offer">25% Big offer coming soon</div>
+                    <div class="product-name">Airpods Brand</div>
+                </div>
+                <button class="shop-btn">Shop Now</button>
+            </div>
+            <div class="slide" data-index="1">
+                <div class="product-image"><img src="{% static 'images/electronics-accessories.jpg' %}" alt="Electronics"></div>
+                <div class="product-details">
+                       <div class="price">
+    <span class="dollar"> Price : $</span>
+    <span class="amount">29</span>
+    <span class="cart-icon">
+        <i class="fas fa-cart-shopping"></i>
+    </span>
+</div>
+                    <div class="offer">25% Big offer coming soon</div>
+                    <div class="product-name">Electronics & Accessories</div>
+                </div>
+                <button class="shop-btn">Shop Now</button>
+            </div>
+            <div class="slide" data-index="2">
+                <div class="product-image"><img src="{% static 'images/gift-combo.jpg' %}" alt="Gift"></div>
+                <div class="product-details">
+                        <div class="price">
+    <span class="dollar"> Price : $</span>
+    <span class="amount">29</span>
+    <span class="cart-icon">
+        <i class="fas fa-cart-shopping"></i>
+    </span>
+</div>
+                    <div class="offer">25% Big offer coming soon</div>
+                    <div class="product-name">Gift Combo</div>
+                </div>
+                <button class="shop-btn">Shop Now</button>
+            </div>
+            <div class="slide" data-index="3">
+                <div class="product-image"><img src="{% static 'images/fruits.jpg' %}" alt="Fruits"></div>
+                <div class="product-details">
+                       <div class="price">
+    <span class="dollar"> Price : $</span>
+    <span class="amount">29</span>
+    <span class="cart-icon">
+        <i class="fas fa-cart-shopping"></i>
+    </span>
+</div>
+                    <div class="offer">25% Big offer coming soon</div>
+                    <div class="product-name">Fruits and Vegetables</div>
+                </div>
+                <button class="shop-btn">Shop Now</button>
+            </div>
+            <div class="slide" data-index="4">
+                <div class="product-image"><img src="{% static 'images/carrot.jpg' %}" alt="Carrot"></div>
+                <div class="product-details">
+                       <div class="price">
+    <span class="dollar"> Price : $</span>
+    <span class="amount">29</span>
+    <span class="cart-icon">
+        <i class="fas fa-cart-shopping"></i>
+    </span>
+</div>
+                    <div class="offer">25% Big offer coming soon</div>
+                    <div class="product-name">carrot</div>
+                </div>
+                <button class="shop-btn">Shop Now</button>
+            </div>
+            <div class="slide" data-index="5">
+                <div class="product-image"><img src="{% static 'images/inkpen.jpg' %}" alt="Pen"></div>
+                <div class="product-details">
+                       <div class="price">
+    <span class="dollar"> Price : $</span>
+    <span class="amount">29</span>
+    <span class="cart-icon">
+        <i class="fas fa-cart-shopping"></i>
+    </span>
+</div>
+                    <div class="offer">25% Big offer coming soon</div>
+                    <div class="product-name">Ink Blue Pen</div>
+                </div>
+                <button class="shop-btn">Shop Now</button>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- Customer Reviews Section -->
+<section class="reviews container">
+    <h3>Customers Reviews</h3>
+    <h4>Loved by Millions of Users</h4>
+    <p class="highlight-text">
+        Don't just take our word for it. Here's what our users have to say about Delivery Partner.
+    </p>
+    <div class="reviews-grid">
+        <div class="review-card">
+            <img src="{% static 'images/andrea.jpg' %}" alt="Andrea">
+              <div class="review-header">
+        <h5>Andrea</h5>
+        <div class="stars">
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+        </div>
+    </div>
+          
+            <p>Superfast delivery, totally impressed!</p>
+                        <p class="sub-review">I received my order in just 12 minutes. The items were <br>fresh and well-packed. This has become my go-to app <br> for daily essentials.</p>
+        </div>
+          <div class="review-card">
+            <img src="{% static 'images/johndas.jpg' %}" alt="Andrea">
+              <div class="review-header">
+        <h5>John Das</h5>
+        <div class="stars">
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+        </div>
+    </div>
+            <p>Great product quality every time.</p>
+            <p class="sub-review">All items were fresh and exactly as shown. I love <br> consistency in quality, essentially fruits and vegetables.</p>
+
+        </div>
+           <div class="review-card">
+            <img src="{% static 'images/lyana.jpg' %}" alt="Andrea">
+              <div class="review-header">
+        <h5>Liyanas</h5>
+        <div class="stars">
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+        </div>
+    </div>
+            <p>Affordable prices and good offers.</p>
+            <p class="sub-review">There are always great discount and combo packs. <br> Helps me save money every week.</p>
+</section>
+<!-- FAQ Section -->
+<section class="faq container">
+    <h3>FAQ Question & Answers</h3>
+    
+    <div class="faq-list">
+        <div class="faq-item">
+            <div class="faq-question">
+                <span>1. How do I place an order on the  website?</span>
+                <div class="arrow-circle">
+        <i class="fas fa-chevron-up"></i>
+    </div>
+            </div>
+            <div class="faq-answer">
+                <p>You can browse the categories, select your products add them to your cart and proceed to checkout.  Choose your delivery address and complete payment to place the order.</p>
+            </div>
+        </div>
+        
+        <div class="faq-item">
+            <div class="faq-question">
+                <span>2. Do I  need an account to place an order?</span>
+                    <div class="arrow-circle">
+        <i class="fas fa-chevron-up"></i>
+    </div>
+            </div>
+            <div class="faq-answer">
+                <p>Yes, you need to create the account or login. This help us save your address, track your orders, and  provide a better shopping experience. </p>
+            </div>
+        </div>
+        
+        <div class="faq-item">
+            <div class="faq-question">
+                <span>3. How do I find products quickly?</span>
+                     <div class="arrow-circle">
+        <i class="fas fa-chevron-up"></i>
+    </div>
+            </div>
+            <div class="faq-answer">
+                <p>Use  the search bar or browse through categories like groceries,snacks, personal care,  home essentials, fruits  & vegetables, etc.</p>
+            </div>
+        </div>
+        
+        <div class="faq-item">
+            <div class="faq-question">
+                <span>4. Are all products available for instant delivery?</span>
+                     <div class="arrow-circle">
+        <i class="fas fa-chevron-up"></i>
+    </div>
+            </div>
+            <div class="faq-answer">
+                <p>Most products are available for fast delivery. Product availability may vary based on your location.</p>
+            </div>
+        </div>
+        
+        <div class="faq-item">
+            <div class="faq-question">
+                <span>5. How do I reorder items I previously purchased?</span>
+                     <div class="arrow-circle">
+        <i class="fas fa-chevron-up"></i>
+    </div>
+            </div>
+            <div class="faq-answer">
+                <p>You can reorder quickl by clicking "Reorder" in your order history. All previously brought items will be added to the cart.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer class="footer">
+    <div class="container">
+        <div class="footer-grid">
+            <!-- Logo Column -->
+            <div class="footer-column logo-column">
+                <div class="footer-logo">
+                    <img src="{% static 'images/logo.png' %}" alt="Logo">
+                    <span>Delivery Partner</span>
+                </div>
+            </div>
+            
+            <!-- Home Column -->
+            <div class="footer-column">
+                <h6>Home</h6>
+                 <ul>
+                    <li> <a href="{% url 'products' %}" >Shop Now</a></li>
+                    <li><a href="{% url 'categories' %}" >Categories</a></li>
+                    <li>   <a href="{% url 'contact' %}">Contact us</a></li>
+                    <li><a href="{% url 'about' %}">About us</a></li>
+                </ul>
+            </div>
+            
+            <!-- Services Column -->
+            <div class="footer-column">
+                <h6>Services</h6>
+                <ul>
+                    <li><a href="#">Customer Service</a></li>
+                    <li><a href="#">My account</a></li>
+                    <li><a href="#">Return</a></li>
+                    <li><a href="#">FAQ</a></li>
+                </ul>
+            </div>
+            
+     <!-- Customer Support Column -->
+     <div class="footer-column">
+                <h6>Customer Support:</h6>
+                <ul>
+                    <li>Support@Deliverypartner.in</li>
+                    <li>+91 1800-202-2020</li>
+                    <li>Ecorn Technologies Pvt Ltd.</li>
+                    <li>#45, Bengalaru, India <i class="fas fa-map-marker-alt location-pin"></i></li>
+                </ul>
+            </div>
+
+            
+            <!-- Follow Us Column -->
+            <div class="footer-column social-column">
+                <h6>Follow Us</h6>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div> 
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2023 ECOM DELIVERY PARTNER. All rights reserved.</p>
+        </div>
+    </div>
+</footer>
+    </main>
+
+    <script src="{% static 'js/main.js' %}"></script>
+</body>
+</html>

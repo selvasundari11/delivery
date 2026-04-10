@@ -1,0 +1,157 @@
+{% load static %}
+{% include 'home/header.html' %}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+
+<style>
+    body { font-family: 'Poppins', sans-serif; background-color: #f8f9fa; }
+
+    .account-wrapper {
+        display: flex;
+        max-width: 1100px;
+        margin: 50px auto;
+        gap: 30px;
+        padding: 20px;
+    }
+
+    /* Sidebar Styling */
+    .sidebar {
+        flex: 0 0 350px;
+        background-color: #c0c0c0; /* Gray background from image */
+        padding: 40px 20px;
+        border-radius: 20px 20px 0 0;
+        box-shadow: 5px 5px 15px rgba(0,0,0,0.1);
+        height: fit-content;
+         font-family: 'Poppins', sans-serif;
+    }
+
+    .sidebar-btn {
+        display: block;
+        width: 100%;
+        padding: 15px;
+        margin-bottom: 15px;
+        background-color: #ffffff;
+        border: none;
+        border-radius: 10px;
+        font-weight:400;
+        font-size: 22px;
+        text-align: center;
+        text-decoration: none;
+        color: #333;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        transition: 0.3s;
+    }
+
+    /* Green active button style */
+    .sidebar-btn.active {
+        background-color: #4CAF50;
+        color: white;
+    }
+
+    /* Main Content Area */
+    .content-area {
+        flex: 1;
+        background-color: #4CAF50; /* Green background from image */
+        border-radius: 25px;
+        padding: 40px;
+        color: white;
+        box-shadow: 5px 5px 15px rgba(0,0,0,0.1);
+    }
+
+    .content-area h2 {
+        text-align: center;
+        font-size: 26px;
+        margin-bottom: 40px;
+        font-weight: 700;
+    }
+
+    /* Form Grid */
+    .mgmt-form {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 25px;
+    }
+
+    .form-group-full { grid-column: span 2; }
+
+    .mgmt-form label {
+        display: block;
+        font-weight: 600;
+        margin-bottom: 10px;
+        font-size: 16px;
+        color: black;
+    }
+
+    .mgmt-form input {
+        width: 100%;
+        padding: 12px 15px;
+        border-radius: 10px;
+        border: none;
+        box-sizing: border-box;
+        font-size: 14px;
+        color: #666;
+    }
+
+    /* Update Button */
+    .update-container {
+        text-align: right;
+        margin-top: 30px;
+    }
+
+    .btn-update {
+        background-color: #4CAF50;
+        color: white;
+        border: 2px solid white; /* Adds contrast against white background */
+        padding: 15px 50px;
+        border-radius: 15px;
+        font-size: 24px;
+        font-weight: 600;
+        cursor: pointer;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+</style>
+
+<div class="account-wrapper">
+    <div class="sidebar">
+        <a href="#" class="sidebar-btn active">Personal Information</a>
+      <a href="{% url 'password_manager' %}" class="sidebar-btn {% if request.resolver_match.url_name == 'password_manager' %}active{% endif %}">
+    Password Manager
+</a>
+     <a href="{% url 'my_order' %}" class="sidebar-btn">My Order</a>
+        <a href="{% url 'invoice_page' %}" class="sidebar-btn">Invoice</a>
+       <a href="{% url 'logout_confirm' %}" class="sidebar-btn">Logout</a>
+    </div>
+
+    <div class="content-area">
+        <h2>Account Management</h2>
+        
+        <form class="mgmt-form">
+            <div class="form-group">
+                <label>First Name*</label>
+                <input type="text" placeholder="Ex.John">
+            </div>
+            <div class="form-group">
+                <label>Last Name*</label>
+                <input type="text" placeholder="Ex.Doe">
+            </div>
+            <div class="form-group">
+                <label>Phone*</label>
+                <input type="text" placeholder="Enter Phone Number">
+            </div>
+            <div class="form-group">
+                <label>E-Mail*</label>
+                <input type="email" placeholder="Enter E-Mail Id">
+            </div>
+            <div class="form-group form-group-full">
+                <label>Gender*</label>
+                <input type="text" placeholder="Enter Your Gender">
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="account-wrapper" style="margin-top: 0; padding-top: 0; justify-content: flex-end;">
+    <button class="btn-update">Update</button>
+</div>
+
+{% include 'home/footer.html' %}

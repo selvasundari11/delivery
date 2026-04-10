@@ -1,0 +1,514 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopnow Your Favourite Products</title>
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        /* Layout structure */
+.main-layout {
+    display: flex;
+    max-width: 1400px;
+    margin: 20px auto;
+    gap: 20px;
+    padding: 0 20px;
+}
+
+.sidebar {
+    width: 20%;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.content-right {
+    width: 80%;
+}
+
+.page-title {
+    text-align: center;
+    font-size: 28px;
+    font-weight: 800;
+    margin-bottom: 30px;
+    color: #333;
+}
+
+/* Sidebar Styling */
+.filter-select {
+    width: 100%;
+    padding: 10px;
+    border-radius: 20px;
+    border: 2px solid #ddd;
+    font-weight: bold;
+    font-size: 18px;
+}
+/*
+.sidebar-images img {
+    width:100%;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    height:70vh;
+}*/
+/* General styling for both images */
+.sidebar-images img {
+    width: 100%;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    display: block; /* Ensures they stack correctly */
+    object-fit: contain; /* Prevents the images from looking stretched */
+}
+
+/* First Image - The tall promo image */
+.promo-img {
+    height: 900px; /* Adjust this to match your "max height" preference */
+}
+
+/* Second Image - The smaller add to cart image */
+.promo-cart-img {
+    height: 350px; /* Smaller height for the cart image */
+    margin-bottom: 0; /* Remove bottom margin for the last item */
+}
+/* Product Grid */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* Exactly 3 columns */
+    gap: 20px;
+}
+
+.product-card {
+    border: 1px solid #e0e0e0;
+    border-radius: 15px;
+    padding: 15px;
+    background: #fff;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    position: relative;
+}
+
+/* Heart & Offer Row */
+.card-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.heart-icon-btn {
+    background: #4CAF50;
+    color: white;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+.offer-text {
+    font-size: 13px;
+    font-weight: 700;
+    color: #333;
+    margin: 0;
+}
+
+.category-name {
+    color: #4CAF50;
+    font-size: 14px;
+    text-align: center;
+    margin: 5px 0;
+}
+
+/* Image Container */
+.img-container {
+    height: 150px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.img-container img {
+    max-height: 100%;
+    object-fit: contain;
+}
+
+/* Price and Orange Cart */
+.price-row {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    margin: 15px 0;
+}
+
+.price-label {
+    font-size: 20px;
+    font-weight: 800;
+}
+
+.orange-cart {
+    background: #F29B03;
+    color: white;
+    width: 35px;
+    height: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 5px;
+    box-shadow: 0 2px 5px rgba(242, 155, 3, 0.4);
+}
+
+/* Card Footer - Button & Avatars */
+.card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 10px;
+}
+
+.shop-btn {
+    background: #4CAF50;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.avatar-stack {
+    display: flex;
+    align-items: center;
+}
+
+.avatar-stack img {
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    border: 2px solid white;
+    margin-left: -10px; /* Overlap effect */
+    object-fit: cover;
+}
+
+.avatar-stack img:first-child { margin-left: 0; }
+
+.more-count {
+    background: #4CAF50;
+    color: white;
+    width: 20px;
+    height: 20px;
+    font-size: 12px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: 2px;
+}
+/*Animations*/
+
+
+
+.promo-cart-container {
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+}
+
+.animated-cart {
+    width: 120px; /* Adjust based on your layout */
+    height: auto;
+    image-rendering: pixelated; /* Keeps the pixel art sharp */
+    animation: drawAndErase 4s steps(10) infinite;
+}
+
+@keyframes drawAndErase {
+    /* Stage 1: Hidden */
+    0% {
+        clip-path: inset(0 0 100% 0);
+        opacity: 0;
+    }
+    /* Stage 2: Drawing the handle and top line */
+    10% {
+        clip-path: inset(0 0 80% 0);
+        opacity: 1;
+    }
+    /* Stage 3: Drawing the middle lines */
+    20% {
+        clip-path: inset(0 0 60% 0);
+    }
+    /* Stage 4: Drawing the bottom of the basket */
+    30% {
+        clip-path: inset(0 0 40% 0);
+    }
+    /* Stage 5: Drawing the wheels */
+    40%, 60% {
+        clip-path: inset(0 0 0% 0);
+        opacity: 1;
+    }
+    /* Stage 6: Erasing (Same sequence in reverse or instant) */
+    70% {
+        clip-path: inset(0 0 40% 0);
+    }
+    80% {
+        clip-path: inset(0 0 100% 0);
+        opacity: 0;
+    }
+    100% {
+        clip-path: inset(0 0 100% 0);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+<body>
+    {% include 'home/header.html' %}
+
+    <main class="main-layout">
+        <aside class="sidebar">
+            <div class="filter-box">
+                <select class="filter-select">
+                    <option>Filter</option>
+                </select>
+            </div>
+            
+            <div class="sidebar-images">
+                <img src="{% static 'images/side.jpg' %}" alt="Promo" class="promo-img">
+      <div class="promo-cart-container">
+    <img src="{% static 'images/addtocart.jpg' %}" alt="Pixelated Cart Icon" class="promo-cart-img animated-cart">
+</div>
+            </div>
+        </aside>
+
+        <section class="content-right">
+            <h1 class="page-title">Shopnow Your Favourite Products</h1>
+
+            <div class="product-grid">
+            
+    <div class="product-card">
+ 
+    <div class="card-header">
+        <span class="heart-icon-btn"><i class="fa-regular fa-heart"></i></span>
+        <p class="offer-text">25% Big Offer Coming Soon</p>
+    </div>
+    <h4 class="category-name">INK BLUE PEN</h4>
+    <div class="img-container">
+        <a href="{% url 'product_detail_static' %}">
+    <img src="{% static 'images/inkpen.jpg' %}" alt="Fruits" style="cursor: pointer;">
+</a>
+    </div>
+    <div class="price-row">
+        <span class="price-label">Price : $ 29</span>
+        <span class="orange-cart"><i class="fas fa-cart-shopping"></i></span>
+    </div>
+    <div class="card-footer">
+          <a href="{% url 'cart' %}" style="text-decoration: none;">
+    <button class="shop-btn">Shop now</button>
+</a>
+        <div class="avatar-stack">
+            <img src="{% static 'images/user1.jpg' %}" alt="user"><img src="{% static 'images/user2.jpg' %}" alt="user"><img src="{% static 'images/user3.jpg' %}" alt="user">
+            <span class="more-count">+</span>
+        </div>
+    </div>
+</div>
+
+               
+                <div class="product-card">
+    <div class="card-header">
+        <span class="heart-icon-btn"><i class="fa-regular fa-heart"></i></span>
+        <p class="offer-text">25% Big Offer Coming Soon</p>
+    </div>
+    <h4 class="category-name">Fruits and Vegetables</h4>
+    <div class="img-container">
+        <img src="{% static 'images/fruits-vegetables.jpg' %}" alt="Fruits">
+    </div>
+    <div class="price-row">
+        <span class="price-label">Price : $ 29</span>
+        <span class="orange-cart"><i class="fas fa-cart-shopping"></i></span>
+    </div>
+    <div class="card-footer">
+          <a href="{% url 'cart' %}" style="text-decoration: none;">
+    <button class="shop-btn">Shop now</button>
+</a>
+        <div class="avatar-stack">
+            <img src="{% static 'images/rating.jpg' %}" alt="user"><img src="{% static 'images/user2.jpg' %}" alt="user"><img src="{% static 'images/user3.jpg' %}" alt="user">
+            <span class="more-count">+</span>
+        </div>
+    </div>
+</div>
+
+<div class="product-card">
+    <div class="card-header">
+        <span class="heart-icon-btn"><i class="fa-regular fa-heart"></i></span>
+        <p class="offer-text">25% Big Offer Coming Soon</p>
+    </div>
+    <h4 class="category-name">Vegetable Carrot 1kg</h4>
+    <div class="img-container">
+        <img src="{% static 'images/carrot.jpg' %}" alt="Carrot">
+    </div>
+    <div class="price-row">
+        <span class="price-label">Price : $ 29</span>
+        <span class="orange-cart"><i class="fas fa-cart-shopping"></i></span>
+    </div>
+    <div class="card-footer">
+          <a href="{% url 'cart' %}" style="text-decoration: none;">
+    <button class="shop-btn">Shop now</button>
+</a>
+        <div class="avatar-stack">
+            <img src="{% static 'images/rating.jpg' %}" alt="user"><img src="{% static 'images/user2.jpg' %}" alt="user"><img src="{% static 'images/user3.jpg' %}" alt="user">
+            <span class="more-count">+</span>
+        </div>
+    </div>
+</div>
+
+<div class="product-card">
+    <div class="card-header">
+        <span class="heart-icon-btn"><i class="fa-regular fa-heart"></i></span>
+        <p class="offer-text">25% Big Offer Coming Soon</p>
+    </div>
+    <h4 class="category-name">Fortune Oil 250g</h4>
+    <div class="img-container">
+        <img src="{% static 'images/oil.jpg' %}" alt="Oil">
+    </div>
+    <div class="price-row">
+        <span class="price-label">Price : $ 29</span>
+        <span class="orange-cart"><i class="fas fa-cart-shopping"></i></span>
+    </div>
+    <div class="card-footer">
+          <a href="{% url 'cart' %}" style="text-decoration: none;">
+    <button class="shop-btn">Shop now</button>
+</a>
+        <div class="avatar-stack">
+            <img src="{% static 'images/rating.jpg' %}" alt="user"><img src="{% static 'images/user2.jpg' %}" alt="user"><img src="{% static 'images/user3.jpg' %}" alt="user">
+            <span class="more-count">+</span>
+        </div>
+    </div>
+</div>
+
+<div class="product-card">
+    <div class="card-header">
+        <span class="heart-icon-btn"><i class="fa-regular fa-heart"></i></span>
+        <p class="offer-text">25% Big Offer Coming Soon</p>
+    </div>
+    <h4 class="category-name">Green Grapes 1KG</h4>
+    <div class="img-container">
+        <img src="{% static 'images/grapes.jpg' %}" alt="Grapes">
+    </div>
+    <div class="price-row">
+        <span class="price-label">Price : $ 29</span>
+        <span class="orange-cart"><i class="fas fa-cart-shopping"></i></span>
+    </div>
+    <div class="card-footer">
+          <a href="{% url 'cart' %}" style="text-decoration: none;">
+    <button class="shop-btn">Shop now</button>
+</a>
+        <div class="avatar-stack">
+            <img src="{% static 'images/rating.jpg' %}" alt="user"><img src="{% static 'images/user2.jpg' %}" alt="user"><img src="{% static 'images/user3.jpg' %}" alt="user">
+            <span class="more-count">+</span>
+        </div>
+    </div>
+</div>
+
+<div class="product-card">
+    <div class="card-header">
+        <span class="heart-icon-btn"><i class="fa-regular fa-heart"></i></span>
+        <p class="offer-text">25% Big Offer Coming Soon</p>
+    </div>
+    <h4 class="category-name">Dairy and Breakfast</h4>
+    <div class="img-container">
+        <img src="{% static 'images/cups.jpg' %}" alt="Dairy">
+    </div>
+    <div class="price-row">
+        <span class="price-label">Price : $ 29</span>
+        <span class="orange-cart"><i class="fas fa-cart-shopping"></i></span>
+    </div>
+    <div class="card-footer">
+      <a href="{% url 'cart' %}" style="text-decoration: none;">
+    <button class="shop-btn">Shop now</button>
+</a>
+        <div class="avatar-stack">
+            <img src="{% static 'images/rating.jpg' %}" alt="user"><img src="{% static 'images/user2.jpg' %}" alt="user"><img src="{% static 'images/user3.jpg' %}" alt="user">
+            <span class="more-count">+</span>
+        </div>
+    </div>
+</div>
+
+<div class="product-card">
+    <div class="card-header">
+        <span class="heart-icon-btn"><i class="fa-regular fa-heart"></i></span>
+        <p class="offer-text">25% Big Offer Coming Soon</p>
+    </div>
+    <h4 class="category-name">Lyson Sanitizer 1Ltr</h4>
+    <div class="img-container">
+        <img src="{% static 'images/lyzol.jpg' %}" alt="Sanitizer">
+    </div>
+    <div class="price-row">
+        <span class="price-label">Price : $ 29</span>
+        <span class="orange-cart"><i class="fas fa-cart-shopping"></i></span>
+    </div>
+    <div class="card-footer">
+        <a href="{% url 'cart' %}" style="text-decoration: none;">
+    <button class="shop-btn">Shop now</button>
+</a>
+        <div class="avatar-stack">
+            <img src="{% static 'images/rating.jpg' %}" alt="user"><img src="{% static 'images/user2.jpg' %}" alt="user"><img src="{% static 'images/user3.jpg' %}" alt="user">
+            <span class="more-count">+</span>
+        </div>
+    </div>
+</div>
+
+<div class="product-card">
+    <div class="card-header">
+        <span class="heart-icon-btn"><i class="fa-regular fa-heart"></i></span>
+        <p class="offer-text">25% Big Offer Coming Soon</p>
+    </div>
+    <h4 class="category-name">The Johnsnow Wallpaper</h4>
+    <div class="img-container">
+        <img src="{% static 'images/john.jpg' %}" alt="Wallpaper">
+    </div>
+    <div class="price-row">
+        <span class="price-label">Price : $ 29</span>
+        <span class="orange-cart"><i class="fas fa-cart-shopping"></i></span>
+    </div>
+    <div class="card-footer">
+        <a href="{% url 'cart' %}" style="text-decoration: none;">
+    <button class="shop-btn">Shop now</button>
+</a>
+        <div class="avatar-stack">
+            <img src="{% static 'images/rating.jpg' %}" alt="user"><img src="{% static 'images/user2.jpg' %}" alt="user"><img src="{% static 'images/user3.jpg' %}" alt="user">
+            <span class="more-count">+</span>
+        </div>
+    </div>
+</div>
+
+<div class="product-card">
+    <div class="card-header">
+        <span class="heart-icon-btn"><i class="fa-regular fa-heart"></i></span>
+        <p class="offer-text">25% Big Offer Coming Soon</p>
+    </div>
+    <h4 class="category-name">Airpod Band</h4>
+    <div class="img-container">
+        <img src="{% static 'images/airpod.jpg' %}" alt="Airpods">
+    </div>
+    <div class="price-row">
+        <span class="price-label">Price : $ 29</span>
+        <span class="orange-cart"><i class="fas fa-cart-shopping"></i></span>
+    </div>
+    <div class="card-footer">
+       <a href="{% url 'cart' %}" style="text-decoration: none;">
+    <button class="shop-btn">Shop now</button>
+</a>
+        <div class="avatar-stack">
+            <img src="{% static 'images/rating.jpg' %}" alt="user"><img src="{% static 'images/user2.jpg' %}" alt="user"><img src="{% static 'images/user3.jpg' %}" alt="user">
+            <span class="more-count">+</span>
+        </div>
+    </div>
+</div>
+                </div>
+        </section>
+    </main>
+
+    {% include 'home/footer.html' %}
+</body>
+</html>

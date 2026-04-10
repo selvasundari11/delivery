@@ -1,0 +1,302 @@
+{% load static %}
+{% include 'home/header.html' %}
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+    :root {
+        --primary-green: #4CAF50;
+        --text-gray: #555;
+        --light-bg: #f9f9f9;
+    }
+
+    .detail-page-wrapper {
+        max-width: 1100px;
+        margin: 40px auto;
+        padding: 0 20px;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    /* --- TOP SECTION: IMAGE & DESCRIPTION --- */
+    .product-main-layout {
+        display: flex;
+        gap: 50px;
+        margin-bottom: 60px;
+        align-items: flex-start;
+    }
+
+    .main-product-image {
+        flex: 1;
+        border: 1px solid #eee;
+        border-radius: 12px;
+        overflow: hidden;
+        background: #fff;
+    }
+
+    .main-product-image img {
+        width: 100%;
+        display: block;
+    }
+
+    .main-product-info {
+        flex: 1.5;
+    }
+
+    .main-product-info h2 {
+        font-size: 28px;
+        margin-bottom: 20px;
+        color: #222;
+    }
+
+    .main-product-info .desc-title {
+        font-weight: bold;
+        margin-bottom: 10px;
+        display: block;
+    }
+
+    .main-product-info .desc-text {
+        color: var(--text-gray);
+        line-height: 1.6;
+        margin-bottom: 20px;
+    }
+
+    /* Buttons row from screenshot */
+    .product-actions {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        margin-top: 30px;
+    }
+
+    .cart-btn-outline {
+        border: 1px solid #ddd;
+        background: #fff;
+        padding: 8px 15px;
+        border-radius: 5px;
+        color: #ffa500;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .buy-now-btn {
+        background: var(--primary-green);
+        color: white;
+        border: none;
+        padding: 10px 25px;
+        border-radius: 5px;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+    /* --- REVIEW SECTION --- */
+    .review-section {
+        margin-bottom: 60px;
+    }
+
+    .review-title {
+        color: var(--primary-green);
+        font-size: 32px;
+        margin-bottom: 25px;
+    }
+
+    .rating-container {
+        display: flex;
+        align-items: center;
+        gap: 40px;
+    }
+
+    .rating-score-card {
+        text-align: center;
+        padding-right: 40px;
+        border-right: 2px solid #eee;
+    }
+
+    .rating-score-card .big-score {
+        font-size: 60px;
+        color: var(--primary-green);
+        margin: 0;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .rating-score-card .review-count {
+        color: var(--primary-green);
+        font-weight: 500;
+    }
+
+    .rating-bars-wrapper {
+        flex: 1;
+        max-width: 500px;
+    }
+
+    .bar-item {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 12px;
+    }
+
+    .bar-label {
+        width: 50px;
+        font-weight: 500;
+        color: #444;
+    }
+
+    .bar-bg {
+        flex: 1;
+        height: 14px;
+        background: #f1f1f1;
+        border-radius: 10px;
+        overflow: hidden;
+    }
+
+    .bar-fill {
+        height: 100%;
+        background: var(--primary-green);
+        border-radius: 10px;
+    }
+
+    /* --- SIMILAR PRODUCTS SECTION --- */
+    .similar-title {
+        font-size: 24px;
+        margin-bottom: 30px;
+    }
+
+    .similar-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 25px;
+    }
+
+    /* Reusing your card styles */
+    .product-card {
+        border: 1px solid #e0e0e0;
+        padding: 15px;
+        border-radius: 10px;
+        position: relative;
+        text-align: center;
+    }
+
+    .product-card .offer {
+        font-size: 12px;
+        font-weight: bold;
+        margin: 10px 0;
+    }
+
+    .product-card .price-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 15px;
+    }
+
+    .shop-now-static {
+        width: 100%;
+        background: var(--primary-green);
+        color: white;
+        padding: 10px;
+        border: none;
+        border-radius: 20px;
+        margin-top: 10px;
+        cursor: pointer;
+    }
+
+</style>
+
+<div class="detail-page-wrapper">
+    <div class="product-main-layout">
+        <div class="main-product-image">
+            <img src="{% static 'images/inkpen.jpg' %}" alt="Premium Pen">
+        </div>
+        <div class="main-product-info">
+            <h2>Premium _ Blue Ink Ball Pen</h2>
+            <span class="desc-title">Description:</span>
+            <p class="desc-text">
+                A smooth and reliable blue ink pen designed for everyday writing. Comfortable grip, quick-drying ink, and consistent flow for clean, effortless writing.
+                <br><br>
+                High-quality blue ink pen with a fine tip for sharp, neat handwriting. Perfect for school, office, and daily note-taking.
+            </p>
+            
+            <div class="product-actions">
+                <i class="fas fa-cart-shopping" style="font-size: 24px; color: #444;"></i>
+                <button class="cart-btn-outline">Addcart+</button>
+                <button class="buy-now-btn">Buy Now</button>
+                <div class="avatars" style="margin-left: 10px;">
+                    <img src="{% static 'images/rating.jpg' %}" style="width: 80px; vertical-align: middle;">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="review-section">
+        <h3 class="review-title">Review</h3>
+        <div class="rating-container">
+            <div class="rating-score-card">
+                <p class="big-score"><i class="fa fa-star"></i> 4.8</p>
+                <p class="review-count">( 345 Reviews)</p>
+            </div>
+            
+            <div class="rating-bars-wrapper">
+                <div class="bar-item">
+                    <span class="bar-label">5 Star</span>
+                    <div class="bar-bg"><div class="bar-fill" style="width: 90%;"></div></div>
+                </div>
+                <div class="bar-item">
+                    <span class="bar-label">4 Star</span>
+                    <div class="bar-bg"><div class="bar-fill" style="width: 70%;"></div></div>
+                </div>
+                <div class="bar-item">
+                    <span class="bar-label">3 Star</span>
+                    <div class="bar-bg"><div class="bar-fill" style="width: 50%;"></div></div>
+                </div>
+                <div class="bar-item">
+                    <span class="bar-label">2 Star</span>
+                    <div class="bar-bg"><div class="bar-fill" style="width: 30%;"></div></div>
+                </div>
+                <div class="bar-item">
+                    <span class="bar-label">1 Star</span>
+                    <div class="bar-bg"><div class="bar-fill" style="width: 15%;"></div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <h3 class="similar-title">Similar Products</h3>
+    <div class="similar-grid">
+        <div class="product-card">
+            <p class="offer">25% Big Offer Coming Soon</p>
+            <h4>INK BLUE PEN</h4>
+            <img src="{% static 'images/inkpen.jpg' %}" style="width: 80px;">
+            <div class="price-row">
+                <span>Price : $ 29</span>
+                <i class="fas fa-cart-shopping" style="color: orange;"></i>
+            </div>
+            <button class="shop-now-static">Shop now</button>
+        </div>
+        <div class="product-card">
+            <p class="offer">25% Big Offer Coming Soon</p>
+            <h4>INK GOLDEN PEN</h4>
+            <img src="{% static 'images/goldenpen.jpg' %}" style="width: 80px;">
+            <div class="price-row">
+                <span>Price : $ 29</span>
+                <i class="fas fa-cart-shopping" style="color: orange;"></i>
+            </div>
+            <button class="shop-now-static">Shop now</button>
+        </div>
+        <div class="product-card">
+            <p class="offer">25% Big Offer Coming Soon</p>
+            <h4>INK BROWN WHITE PEN</h4>
+            <img src="{% static 'images/pinkpen.jpg' %}" style="width: 80px;">
+            <div class="price-row">
+                <span>Price : $ 29</span>
+                <i class="fas fa-cart-shopping" style="color: orange;"></i>
+            </div>
+            <button class="shop-now-static">Shop now</button>
+        </div>
+    </div>
+</div>
+
+{% include 'home/footer.html' %}

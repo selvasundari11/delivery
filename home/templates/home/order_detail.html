@@ -1,0 +1,130 @@
+{% load static %}
+{% include 'home/header.html' %}
+ <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+<style>
+    body { font-family: 'Poppins', sans-serif; background-color: #fcfcfc; }
+    
+    .order-container {
+        max-width: 900px;
+        margin: 40px auto;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        border-radius: 8px;
+        overflow: hidden;
+    }
+
+    /* Top Green Header Card */
+    .order-header-card {
+        background-color: #59b15d;
+        color: white;
+        padding: 20px 30px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .info-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 20px;
+        flex-grow: 1;
+    }
+
+    .info-item label { display: block; color:black;font-size: 14px; font-weight: 500; margin-bottom: 10px; opacity: 0.9; }
+    .info-item span { display: block; font-size: 16px; font-weight: 700; }
+
+    .btn-download {
+        background: white;
+        color: #333;
+        padding: 10px 20px;
+        border-radius: 25px;
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 500;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    /* Item Rows */
+    .order-items-list { background: white; padding: 10px 0; }
+    
+    .item-row {
+        display: flex;
+        align-items: center;
+        padding: 20px 40px;
+        border: 1px solid #eeeeee;
+        margin: 15px 25px;
+        border-radius: 5px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+
+    .item-img { width: 60px; height: 60px; object-fit: contain; margin-right: 30px; }
+    .item-name { flex-grow: 1; font-weight: 600; font-size: 18px; }
+    .item-date { width: 150px; color: #333; font-weight: 500; }
+    .item-price { font-weight: 700; font-size: 18px; width: 50px; text-align: right; }
+
+    /* Summary Section */
+    .order-summary {
+        background-color: #f9f9f9;
+        padding: 20px 40px;
+        margin: 0 25px;
+        border-radius: 5px;
+    }
+
+    .summary-line {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 10px;
+        font-weight: 500;
+        color: #333;
+    }
+
+    /* Footer Green Total */
+    .total-bar {
+        background-color: #59b15d;
+        color: white;
+        padding: 15px 40px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin: 20px 25px 40px 25px;
+        border-radius: 5px;
+        font-size: 22px;
+        font-weight: 600;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+</style>
+
+<div class="order-container">
+    <div class="order-header-card">
+        <div class="info-grid">
+            <div class="info-item"><label>Order ID</label><span>{{ order_id }}</span></div>
+            <div class="info-item"><label>Payment Method</label><span>{{ payment_method }}</span></div>
+            <div class="info-item"><label>Transaction Id</label><span>{{ transaction_id }}</span></div>
+            <div class="info-item"><label>Estimate Delivery Date</label><span>{{ est_delivery }}</span></div>
+        </div>
+      <a href="{% url 'invoice_page' %}" class="sidebar-btn">Invoice</a>
+    </div>
+
+    <div class="order-items-list">
+        {% for item in items %}
+        <div class="item-row">
+            <img src="{% static 'images/' %}{{ item.img }}" class="item-img" alt="product">
+            <span class="item-name">{{ item.name }}</span>
+            <span class="item-date">{{ item.date }}</span>
+            <span class="item-price">${{ item.price }}</span>
+        </div>
+        {% endfor %}
+    </div>
+
+    <div class="order-summary">
+        <div class="summary-line"><span>Shipping</span><span>$.{{ shipping }}</span></div>
+        <div class="summary-line"><span>Taxes</span><span>$.{{ taxes }}</span></div>
+    </div>
+
+    <div class="total-bar">
+        <span>Total</span>
+        <span>$.{{ total }}</span>
+    </div>
+</div>
+
+{% include 'home/footer.html' %}

@@ -1,0 +1,354 @@
+{% load static %}
+<style>
+   /* --- Global Styles --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-green: #4CAF50;
+    --light-green: #3BE041;
+    --accent-orange: #F29B03;
+    --font-poppins: 'Poppins', sans-serif;
+}
+
+body {
+    font-family: var(--font-poppins);
+    background: #f8f8f8;
+    color: #222;
+    line-height: 1.6;
+}
+
+.container {
+    width: 95%;
+    max-width: 1300px;
+    margin: auto;
+}
+
+/* --- Header & Topbar --- */
+.topbar {
+    background: #fff;
+    border-bottom: 1px solid #eee;
+    padding: 10px 0;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.03);
+}
+
+.nav-main {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+/* --- Logo Correction: Image below center of name --- */
+.logo {
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Centers items horizontally */
+    text-align: center;
+}
+
+.logo span {
+    font-weight: 700;
+    color: var(--primary-green);
+    font-size: 16px;
+    margin-bottom: 4px;
+    white-space: nowrap;
+}
+
+.logo img {
+    width: 55px;
+    height: auto;
+    /* Slight nudge to the right side of the center as requested */
+    margin-left: 12px; 
+}
+
+/* --- Navigation: Maximum Font Size --- */
+.menu {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.menu a {
+    text-decoration: none;
+    color: #111;
+    font-weight: 600; /* Extra bold */
+    font-size: 18px;   /* Maximum font size */
+    transition: 0.3s;
+}
+
+.menu a:hover {
+    color: var(--primary-green);
+}
+
+.active-link {
+    background-color: var(--light-green);
+    color: white !important;
+    padding: 6px 18px;
+    border-radius: 6px;
+}
+
+/* --- Header Right: Icons & Profile --- */
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.icon-group {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.icon-circle {
+    background-color: #4CAF50; 
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;       
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    transition: background-color 0.3s ease, transform 0.2s;
+}
+
+.icon-circle i {
+    color: #ffffff;          
+    font-size: 18px;
+}
+
+/* Hover effect for interaction */
+.icon-circle:hover {
+    background-color: #3BE041; 
+    transform: translateY(-2px);
+}
+
+/* Vertical Stack for Profile Section */
+.user-profile {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.user-info {
+    display: flex;
+    flex-direction: column; /* Stacks items vertically */
+    align-items: center;    /* Centers name, image, and email */
+    gap: 5px;               /* Space between items */
+}
+
+.user-name {
+    font-weight: 800;
+    font-size: 18px;
+    color: #000;
+    line-height: 1.2;
+}
+
+.profile-mid-img {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #efefef;
+    margin: 2px 0; /* Slight spacing above and below the image */
+}
+
+.user-email {
+    font-size: 11px;
+    color: #777;
+    font-weight: 500;
+}
+/* --- Search Bar: Reduced and Compact --- */
+.search-row-centered {
+    display: flex;
+    justify-content: center;
+    padding: 15px 0 5px 0;
+}
+
+.search-form-pill {
+    display: flex;
+    align-items: center;
+    width: 320px; /* Reduced width */
+    background: var(--primary-green);
+    border-radius: 10px;
+    padding: 4px;
+    overflow: hidden;
+}
+
+.search-form-pill input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    padding: 10px 15px;
+    color: white;
+    font-weight: 600;
+    font-family: var(--font-poppins);
+    outline: none;
+}
+
+.search-form-pill input::placeholder {
+    color: #d1f2d2;
+}
+
+.search-form-pill button {
+    background: transparent;
+    border: none;
+    padding-right: 10px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+}
+
+.search-form-pill button i {
+    background: white;
+    color: var(--primary-green);
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    font-size: 14px;
+}
+/*bell notification*/
+.notification-wrapper {
+    position: relative; /* Essential for the popup to align to the icon */
+    display: inline-block;
+}
+
+.notif-popup {
+    display: none; /* Hidden by default */
+    position: absolute;
+    top: 50px;    /* Positions it below the bell icon */
+    left: -150px; /* Adjust this to move the box left/right */
+    width: 1000px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0px 10px 25px rgba(0,0,0,0.15);
+    z-index: 1000;
+    padding: 15px;
+    border: 1px solid #eee;
+}
+
+.notif-header {
+    color: #4CAF50; /* Green color from your screenshot */
+    font-weight: bold;
+    font-size: 25px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.notif-body p {
+    font-size: 20px;
+    color: #333;
+    margin: 8px 0;
+    line-height: 1.4;
+    border-bottom: 1px solid #f9f9f9;
+    padding-bottom: 5px;
+}
+
+.close-notif {
+    cursor: pointer;
+    color: #999;
+    font-size: 20px;
+}
+</style>
+
+   <header class="topbar">
+    <div class="container nav-main">
+        <div class="logo">
+            <img src="{% static 'images/logo.png' %}" alt="Logo">
+            <span>Delivery Partner</span>
+        </div>
+
+        <nav class="menu">
+           <a href="{% url 'home' %}" >Home</a>
+           <a href="{% url 'products' %}" >Shop Now</a>
+           <a href="{% url 'categories' %}" >Categories</a>
+           <a href="{% url 'blog' %}">Blogs</a> 
+           <a href="{% url 'contact' %}">Contact us</a>
+           <a href="{% url 'about' %}">About us</a>
+        </nav>
+
+        <div class="header-right">
+           <div class="icon-group">
+  <div class="notification-wrapper">
+    <a href="#" class="icon-circle" id="bellIcon">
+        <i class="fa-solid fa-bell"></i>
+    </a>
+
+    <div class="notif-popup" id="notifPopup">
+        <div class="notif-header">
+            <i class="fa-solid fa-circle-check"></i> Order Delivered
+            <span class="close-notif">&times;</span>
+        </div>
+        <div class="notif-body">
+            <p>"Your order has been delivered successfully!"</p>
+            <p>Delivered! Hope you enjoy your purchase.</p>
+            <p>Order Completed! Thank you for shopping with us.</p>
+        </div>
+    </div>
+</div>
+    <a href="{% url 'cart' %}" class="icon-circle">
+    <i class="fa-solid fa-cart-shopping"></i>
+</a>
+   <a href="{% url 'wishlist' %}" class="icon-circle">
+    <i class="fa-solid fa-heart"></i>
+</a>
+   <a href="{% url 'query_page' %}" class="icon-circle">
+    <i class="fa-solid fa-headset"></i>
+</a>
+</div> 
+
+         <div class="user-profile">
+    <div class="user-info">
+     <a href="{% url 'account_mgmt' %}">
+    <img src="{% static 'images/david.jpg' %}" alt="David" class="profile-mid-img">
+</a>
+          <span class="user-name">David.R</span>
+      <span class="user-email">David@gmail.com</span>
+    </div>
+</div>
+        </div>
+    </div>
+
+    <div class="container search-row-centered">
+        <form method="get" action="" class="search-form-pill">
+            <input type="text" name="q" placeholder="Search Products" value="{{ query }}">
+            <button type="submit"><i class="fa-solid fa-magnifying-glass"></i></button>
+        </form>
+    </div>
+</header>
+<script>
+    const bellBtn = document.getElementById('bellIcon');
+const notifPopup = document.getElementById('notifPopup');
+const closeBtn = document.querySelector('.close-notif');
+
+// Toggle popup on bell click
+bellBtn.addEventListener('click', function(e) {
+    e.preventDefault();
+    if (notifPopup.style.display === 'block') {
+        notifPopup.style.display = 'none';
+    } else {
+        notifPopup.style.display = 'block';
+    }
+});
+
+// Close when clicking the 'X'
+closeBtn.addEventListener('click', function() {
+    notifPopup.style.display = 'none';
+});
+
+// Close if user clicks anywhere else on the screen
+window.addEventListener('click', function(e) {
+    if (!bellBtn.contains(e.target) && !notifPopup.contains(e.target)) {
+        notifPopup.style.display = 'none';
+    }
+});
+</script>

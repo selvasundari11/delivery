@@ -1,0 +1,533 @@
+{% load static %}
+{% include 'home/header.html' %}
+
+<style>
+    body { font-family: 'Poppins', sans-serif; background-color: #f8f9fa; }
+
+    .payment-container {
+        max-width: 1000px;
+        margin: 40px auto;
+        background: white;
+        border: 1px solid #4CAF50;
+        border-radius: 20px;
+        overflow: hidden;
+        position: relative;
+    }
+
+    .payment-badge {
+        background-color: #4CAF50;
+        color: white;
+        width: fit-content;
+        padding: 10px 40px;
+        border-radius: 0 0 20px 20px;
+        margin: 0 auto;
+        font-weight: 600;
+         font-size: 22px;
+    }
+
+    .main-content {
+        display: flex;
+        padding: 30px;
+        align-items: center;
+    }
+
+    .illustration-side {
+        flex: 1;
+        text-align: center;
+    }
+    .illustration-side img {
+        max-width: 100%;
+        height: auto;
+    }
+
+    .options-side {
+        flex: 1;
+        padding-left: 40px;
+    }
+
+    .one-tab-text {
+        font-size: 18px;
+        font-weight: 600;
+        margin-bottom: 20px;
+        display: flex;
+        align-items: center;
+    }
+
+    .payment-option {
+        display: flex;
+        align-items: center;
+        background: white;
+        border-radius: 10px;
+        padding: 15px 20px;
+        margin-bottom: 15px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+        cursor: pointer;
+        transition: all 0.3s ease;
+        border: 1px solid transparent;
+    }
+
+    .payment-option:hover {
+        background-color: #43e851;
+        border-color: #4CAF50;
+        transform: translateX(5px);
+    }
+
+    .payment-option img {
+        width: 50px;
+        height: auto;
+        margin-right: 20px;
+    }
+
+    .option-text {
+        font-weight: 600;
+        font-size: 20px;
+        color: #333;
+    }
+
+    .confirm-container {
+        text-align: right;
+        max-width: 1000px;
+        margin: 0 auto 50px auto;
+    }
+    .btn-confirm {
+        background-color: #4CAF50;
+        color: white;
+        border: none;
+        padding: 15px 40px;
+        border-radius: 10px;
+        font-size: 22px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: 0.3s;
+        text-decoration: none;
+        display: inline-block;
+    }
+    .btn-confirm:hover { background-color: #3d8b40; }
+
+    .progress-container {
+        display: flex;
+        justify-content: space-around;
+        background: white;
+        padding: 20px;
+        border-radius: 10px;
+        margin: 20px auto;
+        max-width: 600px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    }
+    .step { color: #ccc; font-size: 14px; }
+    .step.active { color: #4CAF50; font-weight: bold; }
+    /*rightside form */
+
+    /* Modal Background Overlay */
+.modal-overlay {
+    display: none; /* Hidden by default */
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.5);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+}
+
+/* The White Form Card */
+.gpay-card {
+    background: white;
+    width: 500px;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+.gpay-card h2 {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 25px;
+    color: #000;
+}
+
+.gpay-form-group { margin-bottom: 20px; }
+
+.gpay-form-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+    font-size: 15px;
+}
+
+.gpay-form-group input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    box-sizing: border-box;
+    font-size: 14px;
+}
+
+/* Amount field with ₹ sign */
+.amount-input { position: relative; }
+.amount-input span {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #666;
+}
+.amount-input input { padding-left: 30px; }
+
+/* Pay with selection box */
+.pay-with-box {
+    border: 1px solid #ccc;
+    padding: 12px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.gpay-icon-small { width: 40px; margin-left: auto; }
+
+/* The Green Submit Button */
+.btn-gpay-submit {
+    width: 100%;
+    background: #4CAF50;
+    color: white;
+    border: none;
+    padding: 15px;
+    font-size: 18px;
+    font-weight: 700;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+/* Update the Overlay to allow top alignment */
+.modal-overlay {
+    display: none; 
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.5);
+    z-index: 1000;
+    
+    display: none; /* Keep hidden by default */
+    justify-content: center; 
+    
+    /* CHANGE: Change 'center' to 'flex-start' to move it to the top */
+    align-items: flex-start; 
+    
+    /* ADD: Add padding-top to control exactly how far from the top it sits */
+    padding-top: 50px; 
+}
+
+/* Update the Card position */
+.gpay-card {
+    background: white;
+    width: 500px;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    
+    /* MOVE MORE TO RIGHT: Increased from 120px to 250px */
+    transform: translateX(250px); 
+    
+    /* Update Animation to match new position */
+    animation: nudgeRightTop 0.3s ease-out;
+}
+
+/* Update Animation Keyframes */
+@keyframes nudgeRightTop {
+    from { opacity: 0; transform: translate(200px, -20px); }
+    to { opacity: 1; transform: translate(250px, 0px); }
+}
+/*Animations for success*/
+
+/* Container for the animations */
+.status-overlay {
+    position: fixed;
+    top: 50%;          /* Center vertically */
+    left: 75%;         /* Center horizontally on the right half */
+    transform: translate(-50%, -50%); /* Adjust to perfect center of the right side */
+    
+    width: 45%;        /* Approximately 50% width */
+    height: 60%;       /* Approximately 50-60% height */
+    
+    background: white;
+    z-index: 3000;
+    display: none;     /* Hidden by default */
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+    border: 1px solid #4CAF50;
+    overflow: hidden;
+    animation: fadeIn 0.4s ease-in-out;
+}
+
+/* Ensure the delivery screen background stays within the 50% box */
+#deliveryAnimation {
+    background-color: #006400 !important; 
+}
+
+.status-card img {
+    max-width: 100%;
+    height: auto;
+}
+
+.success-text {
+    color: #4CAF50;
+    font-size: 24px;
+    font-weight: bold;
+    margin-top: 20px;
+}
+
+/* Scooter Animation styles */
+.delivery-card {
+    background-color: #006400; /* Dark green background like screenshot 77 */
+    width: 100%;
+    height: 100%;
+    color: white;
+}
+
+/* Add a simple fade-in for transitions */
+.fade-in {
+    animation: fadeIn 0.5s ease-in;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+/* Checkmark Container */
+.success-checkmark {
+    width: 80px;
+    height: 115px;
+    margin: 0 auto;
+}
+
+.check-icon {
+    width: 80px;
+    height: 80px;
+    position: relative;
+    border-radius: 50%;
+    box-sizing: content-box;
+    border: 4px solid #4CAF50; /* Green border */
+}
+
+/* The animated lines */
+.check-icon .icon-line {
+    height: 5px;
+    background-color: #4CAF50;
+    display: block;
+    border-radius: 2px;
+    position: absolute;
+    z-index: 10;
+}
+
+.check-icon .line-tip {
+    width: 25px;
+    left: 14px;
+    top: 46px;
+    transform: rotate(45deg);
+    animation: icon-line-tip 0.75s;
+}
+
+.check-icon .line-long {
+    width: 47px;
+    right: 8px;
+    top: 38px;
+    transform: rotate(-45deg);
+    animation: icon-line-long 0.75s;
+}
+
+/* The Draw Animations */
+@keyframes icon-line-tip {
+    0% { width: 0; left: 1px; top: 19px; }
+    54% { width: 0; left: 1px; top: 19px; }
+    70% { width: 50px; left: -8px; top: 37px; }
+    84% { width: 17px; left: 21px; top: 48px; }
+    100% { width: 25px; left: 14px; top: 46px; }
+}
+
+@keyframes icon-line-long {
+    0% { width: 0; right: 46px; top: 54px; }
+    65% { width: 0; right: 46px; top: 54px; }
+    84% { width: 55px; right: 0px; top: 35px; }
+    100% { width: 47px; right: 8px; top: 38px; }
+}
+
+/* Scaling animation for the whole circle */
+.success-checkmark {
+    animation: scale-up 0.3s ease-in-out;
+}
+
+@keyframes scale-up {
+    0% { transform: scale(0); }
+    100% { transform: scale(1); }
+}
+
+</style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<h2 style="text-align: center; margin-top: 30px;">Payment option</h2>
+
+<div class="progress-container">
+    <div class="step">Product card</div>
+    <div class="step">Check out page</div>
+    <div class="step active">• Payment page</div>
+</div>
+
+<div class="payment-container">
+    <div class="payment-badge">Choose your Payment & Receive the Product</div>
+    
+    <div class="main-content">
+        <div class="illustration-side">
+            <img src="{% static 'images/payment.jpg' %}" alt="Delivery Illustration">
+        </div>
+
+        <div class="options-side">
+            <div class="one-tab-text">One tab to Pay <span style="margin-left: 10px;">→</span></div>
+
+            <div class="payment-option">
+                <img src="{% static 'images/gpay.jpg' %}" alt="GPay">
+                <span class="option-text">Google pay Payment</span>
+            </div>
+
+            <div class="payment-option">
+                <img src="{% static 'images/upi.jpg' %}" alt="UPI">
+                <span class="option-text">UPI Payment Gateway</span>
+            </div>
+
+            <div class="payment-option">
+                <img src="{% static 'images/debit.jpg' %}" alt="Debit">
+                <span class="option-text">Debit Payment Gateway</span>
+            </div>
+
+            <div class="payment-option">
+                <img src="{% static 'images/cod.jpg' %}" alt="COD">
+                <span class="option-text">Cash on Delivery ( COD )</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="confirm-container">
+    <button type="button" class="btn-confirm" id="openPaymentForm">Confirm Payment</button>
+</div>
+
+<div id="paymentModal" class="modal-overlay">
+    <div class="gpay-card">
+        <h2>Enter Google Pay Details</h2>
+        
+        <form action="#" method="POST">
+            {% csrf_token %}
+            <div class="gpay-form-group">
+                <label>Name</label>
+                <input type="text" placeholder="Enter Your Name">
+            </div>
+
+            <div class="gpay-form-group">
+                <label>Enter Google pay ID</label>
+                <input type="text" placeholder="@someonebank ID">
+            </div>
+
+            <div class="gpay-form-group">
+                <label>Amount</label>
+                <div class="amount-input">
+                    <span>₹</span>
+                    <input type="number" placeholder="0.00">
+                </div>
+            </div>
+
+            <div class="gpay-form-group">
+                <label>Pay with</label>
+                <div class="pay-with-box">
+                    <i class="fa-regular fa-comment-dots"></i>
+                    <span>Google pAY</span>
+                    <img src="{% static 'images/gpay.jpg' %}" alt="GPay" class="gpay-icon-small">
+                </div>
+            </div>
+
+            <button type="submit" class="btn-gpay-submit">Proceed to Payment</button>
+        </form>
+    </div>
+</div>
+<div id="paymentSuccess" class="status-overlay" style="display: none;">
+    <div class="status-card">
+        <div class="success-checkmark">
+            <div class="check-icon">
+                <span class="icon-line line-tip"></span>
+                <span class="icon-line line-long"></span>
+                <div class="icon-circle"></div>
+                <div class="icon-fix"></div>
+            </div>
+        </div>
+        <h2 class="success-text">Payment Successfully Done</h2>
+    </div>
+</div>
+
+<div id="deliveryAnimation" class="status-overlay" style="display: none;">
+    <div class="delivery-card">
+        <div class="timer">0:57</div>
+        <p class="arrival-text">ARRIVED ON 1 MIN</p>
+        <img src="{% static 'images/scooter.png' %}" alt="Delivery" class="scooter-img">
+    </div>
+</div>
+
+<div id="orderSuccess" class="status-overlay" style="display: none;">
+    <div class="status-card">
+        <img src="{% static 'images/hand.png' %}" alt="Success">
+        <h2 class="success-text">Order Delivered Success</h2>
+    </div>
+</div>
+{% include 'home/footer.html' %}
+
+<script>
+    const confirmBtn = document.getElementById('openPaymentForm');
+    const modal = document.getElementById('paymentModal');
+
+    // Show form when "Confirm Payment" is clicked
+    confirmBtn.addEventListener('click', function(e) {
+        e.preventDefault();
+        modal.style.display = 'flex';
+    });
+
+    // Close form if user clicks outside the white box
+    window.onclick = function(event) {
+        if (event.target == modal) {
+            modal.style.display = "none";
+        }
+    }
+</script>
+<script>
+document.querySelector('.btn-gpay-submit').addEventListener('click', function(e) {
+    e.preventDefault(); // Stop actual form submit for the animation
+    
+    // 1. Hide the GPay Form
+    document.getElementById('paymentModal').style.display = 'none';
+    
+    // 2. Show "Payment Successfully Done"
+    const successScreen = document.getElementById('paymentSuccess');
+    successScreen.style.display = 'flex';
+    successScreen.classList.add('fade-in');
+
+    // 3. After 2 seconds, show Delivery Animation
+    setTimeout(() => {
+        successScreen.style.display = 'none';
+        const deliveryScreen = document.getElementById('deliveryAnimation');
+        deliveryScreen.style.display = 'flex';
+        
+        // 4. After 3 seconds of delivery animation, show Final Success
+        setTimeout(() => {
+            deliveryScreen.style.display = 'none';
+            document.getElementById('orderSuccess').style.display = 'flex';
+            
+            // Optional: Redirect to home or orders page after 2 more seconds
+            setTimeout(() => {
+                window.location.href = "{% url 'home' %}";
+            }, 2000);
+            
+        }, 3000); // Time for scooter animation
+        
+    }, 2000); // Time for green checkmark
+});
+</script>

@@ -1,0 +1,216 @@
+{% load static %}
+{% include 'home/header.html' %}
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+    .contact-container {
+        font-family: 'Poppins', sans-serif;
+        padding: 40px 0;
+        max-width: 1100px;
+        margin: auto;
+    }
+
+    .page-title {
+        text-align: center;
+        font-size: 28px;
+        font-weight: 700;
+        margin-bottom: 30px;
+    }
+
+    /* Top Banner Section */
+    .support-banner {
+        display: flex;
+        align-items: center;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        overflow: hidden;
+        margin-bottom: 40px;
+        background: #fff;
+    }
+
+    .support-banner img {
+        width: 250px;
+        height: auto;
+    }
+
+    .banner-text {
+        padding: 30px;
+    }
+
+    .banner-text h3 {
+        font-size: 18px;
+        font-weight: 700;
+        line-height: 1.4;
+    }
+
+    /* Middle Description */
+    .contact-desc {
+        font-size: 15px;
+        color: #333;
+        line-height: 1.6;
+        margin-bottom: 40px;
+    }
+
+    /* Main Content Layout */
+    .contact-main-grid {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 30px;
+    }
+
+    .info-column {
+        flex: 1;
+    }
+
+    /* Green Support Cards */
+    .support-card {
+        background-color: #5CB85C; /* Your specific green */
+        color: white;
+        padding: 20px;
+        border-radius: 12px;
+        margin-bottom: 25px;
+        box-shadow: 4px 4px 10px rgba(0,0,0,0.1);
+    }
+
+    .card-header {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 15px;
+    }
+
+    .support-card p {
+        font-size: 15px;
+        margin: 5px 0;
+    }
+
+    /* Social Media Section */
+    .follow-on {
+        margin-top: 40px;
+    }
+
+    .follow-on h4 {
+        font-weight: 700;
+        margin-bottom: 20px;
+    }
+
+    .social-links {
+        display: flex;
+        gap: 20px;
+        align-items: center;
+    }
+
+    .social-item {
+        text-align: center;
+        text-decoration: none;
+        color: black;
+        font-size: 14px;
+    }
+
+    .social-item i {
+        display: block;
+        font-size: 24px;
+        margin-bottom: 8px;
+    }
+
+    /* Icon Colors */
+    .fa-facebook { color: #1877F2; }
+    .fa-instagram { color: #E4405F; }
+    .fa-twitter { color: #1DA1F2; }
+    .fa-youtube { color: #CD201F; }
+
+    /* Phone Graphic Column */
+    .graphic-column {
+        flex: 1;
+        text-align: right;
+    }
+
+    /*.graphic-column img {
+        max-width: 100%;
+        height: auto;
+    } */
+    .graphic-column img {
+    max-width: 100%;
+    height: auto;
+    max-height: 450px; /* Adjust this value (e.g., 400px or 350px) to your liking */
+    display: block;
+    margin-left: auto; /* Keeps it aligned to the right side if needed */
+}
+
+    @media (max-width: 768px) {
+        .contact-main-grid, .support-banner {
+            flex-direction: column;
+        }
+        .support-banner img { width: 100%; }
+        .graphic-column { text-align: center; }
+    }
+</style>
+
+<div class="contact-container">
+    <h2 class="page-title">Contact us</h2>
+
+    <div class="support-banner">
+        <img src="{% static 'images/supportteam.jpg' %}" alt="Support Team">
+        <div class="banner-text">
+            <h3>Have questions about Delivery? Need support or want to partner with us?<br> Our team is ready to assist you anytime.</h3>
+        </div>
+    </div>
+
+    <p class="contact-desc">
+        Need support with your order, delivery, or account? Our team is always ready to assist you. Whether<br> it's a question, feedback, or a concern, reach out anytime — we ensure a quick and helpful<br> response.
+    </p>
+
+    <div class="contact-main-grid">
+        <div class="info-column">
+            <div class="support-card">
+                <div class="card-header">
+                    Phone Support: <i class="fa-solid fa-phone-volume"></i>
+                </div>
+                <p>+91 98765 43210 (Mon-Sat, 9 AM - 7 PM IST)</p>
+            </div>
+
+            <div class="support-card">
+                <div class="card-header">
+                    Email Support: <i class="fa-solid fa-envelope-open-text"></i>
+                </div>
+                <p>support@ecom.com (For product queries & help)</p>
+                <p>business@ecom.com (For partnerships & collaborations)</p>
+            </div>
+
+            <div class="follow-on">
+                <h4>Follow on :</h4>
+                <div class="social-links">
+                    <a href="#" class="social-item">
+                        <i class="fa-brands fa-facebook"></i>
+                        [Facebook]
+                    </a>
+                    <span class="separator">|</span>
+                    <a href="#" class="social-item">
+                        <i class="fa-brands fa-instagram"></i>
+                        [Instagram]
+                    </a>
+                    <span class="separator">|</span>
+                    <a href="#" class="social-item">
+                        <i class="fa-brands fa-twitter"></i>
+                        [Twitter]
+                    </a>
+                    <span class="separator">|</span>
+                    <a href="#" class="social-item">
+                        <i class="fa-brands fa-youtube"></i>
+                        [YouTube]
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="graphic-column">
+            <img src="{% static 'images/phone.jpg' %}" alt="Delivery Success Graphic">
+        </div>
+    </div>
+</div>
+
+{% include 'home/footer.html' %}

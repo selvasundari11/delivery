@@ -1,0 +1,314 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Submit Query</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        /* General Body Settings to center the card */
+        body {
+            background-color: #f0f2f5;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        /* The Main Card Container */
+        .contact-container {
+            display: flex;
+           background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            overflow: hidden;
+            max-width: 1000px;
+            margin: 50px auto;
+            min-height: 600px;
+            align-items: stretch; /* Makes left and right sides equal height */
+        }
+
+        /* Left Side: Form Section */
+        .form-section {
+            padding: 40px;
+            flex: 1.2;
+             background-color: #f0f2f5;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .full-width {
+            grid-column: span 2;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #333;
+            font-size: 14px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #e1e1e1;
+            border-radius: 8px;
+            background: #fdfdfd;
+            outline: none;
+            font-size: 14px;
+            transition: border 0.3s;
+            box-sizing: border-box; /* Prevents input from overflowing */
+        }
+
+        input:focus, textarea:focus {
+            border: 1px solid #ffa500;
+        }
+
+        /* Submit Button Styled exactly like image */
+        .btn-send {
+            background-color: #ffa500;
+            color: white;
+            border: none;
+            padding: 12px 35px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 16px;
+            cursor: pointer;
+            float: right;
+            margin-top: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: background 0.3s ease;
+        }
+
+        .btn-send:hover {
+            background-color: #e69500;
+        }
+
+        /* Right Side: Image Section */
+        .image-section {
+            flex: 1;
+            display: flex;
+            background-color: #eee;
+        }
+
+        .image-section img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* This makes the image fill the right side perfectly */
+            display: block;
+        }
+
+        /* Alert Messages Styling */
+        .messages {
+            list-style: none;
+            padding: 0;
+            margin-bottom: 20px;
+        }
+        .alert-success {
+            padding: 10px;
+            background-color: #d4edda;
+            color: #155724;
+            border-radius: 5px;
+            border: 1px solid #c3e6cb;
+        }
+
+        /* Responsive design for tablets/phones */
+        @media (max-width: 850px) {
+            .contact-container {
+                flex-direction: column;
+                margin: 20px;
+                max-width: 90%;
+            }
+            .image-section {
+                height: 300px;
+                order: -1; /* Image moves to the top on mobile */
+            }
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+            .full-width {
+                grid-column: span 1;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    {% include 'home/header.html' %}
+
+    <div class="contact-container">
+        <div class="form-section">
+            
+            {% if messages %}
+                <ul class="messages">
+                    {% for message in messages %}
+                        <li class="alert-success">{{ message }}</li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+
+            <form method="POST">
+                {% csrf_token %}
+                <div class="contact-grid">
+                    <div class="form-group">
+                        <label>First Name*</label>
+                        <input type="text" name="first_name" placeholder="Ex. John" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Last Name*</label>
+                        <input type="text" name="last_name" placeholder="Ex. Doe" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Phone*</label>
+                        <input type="text" name="phone" placeholder="Enter Phone Number" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>E-Mail*</label>
+                        <input type="email" name="email" placeholder="Enter E-Mail Id" required>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label>Subject*</label>
+                        <input type="text" name="subject" placeholder="Enter here" required>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label>Your Message*</label>
+                        <textarea name="message" rows="5" placeholder="Enter here" required></textarea>
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn-send">Send Query</button>
+            </form>
+        </div>
+
+        <div class="image-section">
+            <img src="{% static 'images/contact.jpg' %}" alt="Customer Support Agent">
+        </div>
+    </div>
+
+    {% include 'home/footer.html' %}
+
+</body>
+</html>
+
+
+{% comment %} {% load static %}
+{% include 'home/header.html' %}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+    .contact-container {
+    display: flex;
+    background: #fff;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    overflow: hidden;
+    max-width: 900px;
+    margin: 20px auto;
+}
+
+.form-section {
+    padding: 40px;
+    flex: 1;
+    background-color: #f9f9f9;
+}
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.full-width {
+    grid-column: span 2;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 8px;
+    font-family: sans-serif;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #eee;
+    border-radius: 8px;
+    background: #fff;
+    outline: none;
+}
+
+.btn-send {
+    background-color: #ffa500;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    float: right;
+}
+
+.image-section img {
+    width: 50%;
+    height: 50%;
+  
+}
+</style>
+<div class="contact-container">
+    <div class="form-section">
+        <form method="POST">
+            {% csrf_token %}
+            <div class="contact-grid">
+                <div class="form-group">
+                    <label>First Name*</label>
+                    <input type="text" name="first_name" placeholder="Ex. John" required>
+                </div>
+                <div class="form-group">
+                    <label>Last Name*</label>
+                    <input type="text" name="last_name" placeholder="Ex. Doe" required>
+                </div>
+                <div class="form-group">
+                    <label>Phone*</label>
+                    <input type="text" name="phone" placeholder="Enter Phone Number" required>
+                </div>
+                <div class="form-group">
+                    <label>E-Mail*</label>
+                    <input type="email" name="email" placeholder="Enter E-Mail Id" required>
+                </div>
+                <div class="form-group full-width">
+                    <label>Subject*</label>
+                    <input type="text" name="subject" placeholder="Enter here" required>
+                </div>
+                <div class="form-group full-width">
+                    <label>Your Message*</label>
+                    <textarea name="message" rows="4" placeholder="Enter here" required></textarea>
+                </div>
+            </div>
+            <button type="submit" class="btn-send">Send Query</button>
+        </form>
+    </div>
+   <div class="image-section">
+    <img src="{% static 'images/contact.jpg' %}" alt="Support">
+</div>
+</div>
+{% include 'home/footer.html' %} {% endcomment %}

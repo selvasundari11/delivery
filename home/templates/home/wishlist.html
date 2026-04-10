@@ -1,0 +1,222 @@
+{% load static %}
+{% include 'home/header.html' %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  
+   
+    <style>
+        body { font-family: 'Poppins', sans-serif; background-color: #f8f9fa; margin: 0; }
+        
+        .wishlist-section {
+            max-width: 1100px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 28px;
+            font-weight: 600;
+            margin-bottom: 40px;
+        }
+
+        /* Wishlist Table Container */
+        .wishlist-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            border: 1px solid #ddd;
+        }
+
+        /* Green Header Row */
+        .wishlist-header {
+            background-color: #4CAF50;
+            color: black;
+            display: grid;
+            grid-template-columns: 1.5fr 2fr 1fr 1.5fr 1fr 1.5fr;
+            padding: 20px;
+            font-weight: 700;
+            text-align: center;
+            font-size: 18px;
+        }
+
+        /* Wishlist Item Rows */
+        .wishlist-item {
+            display: grid;
+            grid-template-columns: 1.5fr 2fr 1fr 1.5fr 1fr 1.5fr;
+            align-items: center;
+            padding: 20px;
+            border-bottom: 1px solid #eee;
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .wishlist-item:last-child { border-bottom: none; }
+
+        .product-img-box img {
+            width: 80px;
+            height: 80px;
+            object-fit: contain;
+            border-radius: 10px;
+            background: #fff;
+            padding: 5px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .product-name { font-weight: 800; font-size: 18px; color: #333; }
+        .product-price { font-weight: 700; font-size: 18px; }
+        .date-added { font-weight: 600; color: #444; }
+        .stock-status { color: #f39c12; font-weight: 600; }
+
+        /* Buttons */
+        .btn-add-cart {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 20px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-add-cart:hover { background-color: #3d8b40; transform: translateY(-2px); }
+
+        /* Bottom Action Bar */
+        .wishlist-actions {
+            margin-top: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .wishlist-link-box {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .wishlist-link-box input {
+            padding: 10px 15px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            width: 250px;
+            background: #f9f9f9;
+        }
+
+        .btn-copy {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 20px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .clear-wishlist {
+            color: #f39c12;
+            text-decoration: none;
+            font-weight: 600;
+            margin-right: 20px;
+        }
+
+        .btn-add-all {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 15px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .btn-add-cart {
+    background: #4CAF50;
+    color: white;
+    padding: 12px 24px;
+    border-radius: 6px;
+    text-decoration: none;
+    display: inline-block;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-add-cart:hover {
+    background: #45a049;
+}
+    </style>
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+</head>
+<body>
+  
+<div class="wishlist-section">
+    <h2 class="section-title">Whislist Section</h2>
+
+    <div class="wishlist-card">
+        <div class="wishlist-header">
+            <div>Product</div>
+            <div>Names</div>
+            <div>Price</div>
+            <div>Date Added</div>
+            <div>Stock Status</div>
+            <div>Action</div>
+        </div>
+
+        <div class="wishlist-item">
+            <div class="product-img-box"><img src="{% static 'images/inkpen.jpg' %}" alt=""></div>
+            <div class="product-name">Ashirvaad Attaas</div>
+            <div class="product-price">$29</div>
+            <div class="date-added">22 July 2025</div>
+            <div class="stock-status">InStock</div>
+          <div>
+    <a href="{% url 'cart' %}" class="btn-add-cart">Add to Cart</a>
+</div>
+        </div>
+
+        <div class="wishlist-item">
+            <div class="product-img-box"><img src="{% static 'images/fruits-vegetables.jpg' %}" alt=""></div>
+            <div class="product-name">Fresh Bananana</div>
+            <div class="product-price">$29</div>
+            <div class="date-added">22 July 2025</div>
+            <div class="stock-status">InStock</div>
+                <div>
+    <a href="{% url 'cart' %}" class="btn-add-cart">Add to Cart</a>
+</div>
+        </div>
+
+        <div class="wishlist-item">
+            <div class="product-img-box"><img src="{% static 'images/gift-combo.jpg' %}" alt=""></div>
+            <div class="product-name">Cabbage</div>
+            <div class="product-price">$29</div>
+            <div class="date-added">22 July 2025</div>
+            <div class="stock-status">InStock</div>
+               <div>
+    <a href="{% url 'cart' %}" class="btn-add-cart">Add to Cart</a>
+</div>
+        </div>
+    </div>
+
+    <div class="wishlist-actions">
+        <div class="wishlist-link-box">
+            <span>Wishlist link</span>
+            <input type="text" value="http://example.com" readonly>
+            <button class="btn-copy">Copy link</button>
+        </div>
+        <div>
+            <a href="#" class="clear-wishlist">clear Wishlist</a>
+          <div>
+    <a href="{% url 'cart' %}" class="btn-add-cart">Add to Cart</a>
+</div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
+
+{% include 'home/footer.html' %}

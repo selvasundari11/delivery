@@ -1,0 +1,255 @@
+{% load static %}
+{% include 'home/header.html' %}
+
+<style>
+    .about-container {
+        font-family: 'Poppins', sans-serif;
+        padding: 40px 0;
+        max-width: 1100px;
+        margin: auto;
+    }
+
+    .about-title {
+        text-align: center;
+        font-size: 24px;
+        font-weight: 700;
+        margin-bottom: 40px;
+    }
+
+    /* Top Partner Section */
+    .partner-section {
+        display: flex;
+        align-items: flex-start;
+        gap: 40px;
+        margin-bottom: 50px;
+    }
+
+    .partner-image {
+        flex: 0 0 450px;
+    }
+
+    .partner-image img {
+        width: 100%;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+
+    .partner-content {
+        flex: 1;
+    }
+
+    .partner-content h3 {
+        font-size: 22px;
+        font-weight: 600;
+        margin-bottom: 5px;
+        color: #000;
+    }
+
+    .partner-content h2 {
+        font-size: 28px;
+        font-weight: 700;
+        color: #4CAF50; /* Your specific green */
+        margin-bottom: 20px;
+    }
+
+    .partner-content p {
+        font-size: 14px;
+        line-height: 1.6;
+        color: #444;
+        margin-bottom: 30px;
+    }
+
+    /* Founder Section - Centered */
+    .founder-info {
+        text-align: center;
+        margin-top: 20px;
+    }
+
+    .founder-name {
+        font-size: 20px;
+        font-weight: 700;
+        color: #000;
+        display: block;
+    }
+
+    .founder-title {
+        font-size: 14px;
+        color: #666;
+        margin-top: 5px;
+    }
+
+    /* Bottom Large Hero Image */
+    .about-bottom-hero {
+        width: 100%;
+        margin-top: 40px;
+    }
+
+    .about-bottom-hero img {
+        width: 100%;
+        height: auto;
+        border-radius: 15px;
+        object-fit: cover;
+    }
+
+    @media (max-width: 850px) {
+        .partner-section {
+            flex-direction: column;
+            text-align: center;
+        }
+        .partner-image {
+            flex: 0 0 auto;
+            width: 100%;
+        }
+    }
+    /* --- Team Section Styling --- */
+.team-section {
+    padding: 60px 0;
+    text-align: center;
+    background-color: #fdfdfd; /* Light background to separate sections */
+}
+
+.team-header {
+    margin-bottom: 50px;
+}
+
+.team-header .sub-title {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.team-header h2 {
+    font-size: 28px;
+    font-weight: 700;
+    margin: 0;
+    line-height: 1.2;
+}
+
+.team-header .green-text {
+    color: #4CAF50; /* Your primary green */
+    margin-top: 5px;
+}
+
+/* --- Team Grid --- */
+.team-grid {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.team-card {
+    flex: 0 1 300px;
+    transition: transform 0.3s ease;
+}
+
+.team-card:hover {
+    transform: translateY(-10px);
+}
+
+.member-image {
+    width: 100%;
+    height: 320px;
+    border-radius: 15px; /* Matches rounded corners in screenshot */
+    overflow: hidden;
+    margin-bottom: 15px;
+}
+
+.member-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.member-info h3 {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 5px;
+    color: #000;
+}
+
+.member-info p {
+    font-size: 14px;
+    font-weight: 600;
+    color: #333;
+    opacity: 0.8;
+}
+
+/* Responsive adjustment */
+@media (max-width: 768px) {
+    .team-grid {
+        flex-direction: column;
+        align-items: center;
+    }
+}
+</style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<div class="about-container">
+    <h1 class="about-title">About Us</h1>
+
+    <div class="partner-section">
+        <div class="partner-image">
+            <img src="{% static 'images/girl1.jpg' %}" alt="Partner in Freshness">
+        </div>
+        <div class="partner-content">
+            <h3>Your Trusted Partner in</h3>
+            <h2>Fresh Grocery Delivery</h2>
+            <p>
+                A grocery store is a retail store that primarily sells a general<br> line of food, 
+                such as fruits, vegetables, meat, poultry,<br> canned and frozen foods. Synonyms 
+                for grocery stores <br>include supermarkets and food stores.
+            </p>
+
+            <div class="founder-info">
+                <span class="founder-name">Jenny Alexa</span>
+                <span class="founder-title">Our Founder</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="about-bottom-hero">
+        <img src="{% static 'images/girl.jpg' %}" alt="Grocery Aisle">
+    </div>
+</div>
+<section class="team-section container">
+    <div class="team-header">
+        <p class="sub-title">Our team</p>
+        <h2>Meet The Passionate</h2>
+        <h2 class="green-text">Team Behind Our Success</h2>
+    </div>
+
+    <div class="team-grid">
+        <div class="team-card">
+            <div class="member-image">
+                <img src="{% static 'images/bessi.jpg' %}" alt="BessiCooper">
+            </div>
+            <div class="member-info">
+                <h3>BessiCooper</h3>
+                <p>CEO</p>
+            </div>
+        </div>
+
+        <div class="team-card">
+            <div class="member-image">
+                <img src="{% static 'images/jane.jpg' %}" alt="JaneCooper">
+            </div>
+            <div class="member-info">
+                <h3>JaneCooper</h3>
+                <p>General Manager</p>
+            </div>
+        </div>
+
+        <div class="team-card">
+            <div class="member-image">
+                <img src="{% static 'images/robert.jpg' %}" alt="Robert Axe">
+            </div>
+            <div class="member-info">
+                <h3>Robert Axe</h3>
+                <p>Sales executive</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% include 'home/footer.html' %}

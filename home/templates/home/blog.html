@@ -1,0 +1,243 @@
+{% load static %}
+
+<style>
+    /* Blog Specific Styling */
+.blog-section {
+    padding: 60px 0;
+    font-family: 'Poppins', sans-serif;
+}
+
+.blog-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.blog-header h2 {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.blog-header p {
+    color: #444;
+    max-width: 800px;
+    margin: 0 auto;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+.blog-content-wrapper {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 4px;                      /* ✅ Ultra-tight 8px */
+    max-width: 850px;             /* ✅ Even tighter */
+    margin: 0 auto;
+    padding: 0 15px;               /* ✅ Less padding */
+}
+
+/* Content LEFT - Tighter */
+.blog-articles {
+    flex: 1;
+    max-width: 580px;              /* ✅ Reduced */
+    order: 1;
+    padding-right: 10px;           /* ✅ Less inner space */
+}
+
+/* Image RIGHT - Tighter */
+.blog-image {
+    flex: 0 0 360px;               /* ✅ Smaller */
+    max-width: 360px;
+    order: 2;
+}
+
+.blog-image img {
+    width: 80%;
+    height: 370px;                 /* ✅ Slightly shorter */
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+/* Blog items - Tighter spacing */
+.blog-item {
+    margin-bottom: 30px;           /* Reduced from 40px */
+}
+.item-title {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 12px;
+}
+
+.item-title i {
+    color: #4CAF50; /* Exact green checkmark color */
+    font-size: 24px;
+}
+
+.item-title h3 {
+    font-size: 18px;
+    font-weight: 700;
+    color: #000;
+}
+
+.blog-item p {
+    color: #555;
+    font-size: 14px;
+    line-height: 1.8;
+    padding-left: 39px; /* Aligns text under the title instead of the icon */
+}
+
+/* Mobile Responsive */
+@media (max-width: 992px) {
+    .blog-content-wrapper {
+        flex-direction: column;
+    }
+    .blog-image {
+        order: -1; /* Image moves to top on mobile */
+        width: 100%;
+    }
+}
+
+/* Review Section Styling */
+.review-section {
+    padding: 40px 0 80px;
+    display: flex;
+    justify-content: center;
+}
+
+.review-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 60px; /* Space between image and text */
+    max-width: 900px;
+}
+
+.review-image {
+    flex: 0 0 500px;
+}
+
+.review-image img {
+    width: 100%;
+    height: auto;
+    border-radius: 15px; /* Matches the rounded corners in your style */
+}
+
+/* Center the Review Content */
+.review-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Centers everything horizontally */
+    justify-content: center;
+    text-align: center;
+}
+
+.review-label {
+    color: #4CAF50;
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.rating-row {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 0; /* Tightened space above the count */
+}
+
+/* Large Star and 4.8 */
+.rating-row i {
+    color: #4CAF50;
+    font-size: 70px;
+}
+
+.rating-number {
+    color: #4CAF50;
+    font-size: 65px;
+    font-weight: 700;
+}
+
+/* (345 Reviews) now centered below the rating row */
+.review-count {
+    color: #4CAF50;
+    font-size: 20px;
+    font-weight: 500;
+    margin-top: 5px;
+    width: 100%; /* Ensures it takes full width to center properly */
+}
+/* Responsive for smaller screens */
+@media (max-width: 850px) {
+    .review-wrapper {
+        flex-direction: column;
+        text-align: center;
+        gap: 20px;
+    }
+    .rating-row {
+        justify-content: center;
+    }
+    .review-image {
+        flex: 0 0 auto;
+        width: 100%;
+    }
+}
+</style>
+{% include 'home/header.html' %}  
+
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+
+<section class="blog-section container">
+    <div class="blog-header">
+        <h2>Blog & Updates</h2>
+        <p>Stay updated with helpful tips, product guides, and the latest trends from the world of<br> quick delivery. Discover smarter ways to shop and make your everyday life easier.</p>
+    </div>
+
+    <div class="blog-content-wrapper">
+        <div class="blog-image">
+            <img src="{% static 'images/family.jpg' %}" alt="Family Shopping">
+        </div>
+
+        <div class="blog-articles">
+            <div class="blog-item">
+                <div class="item-title">
+                    <i class="fa-solid fa-circle-check"></i>
+                    <h3>How to Save More on Your Daily Essentials</h3>
+                </div>
+                <p>Discover smart shopping tips, coupon tricks, and <br>bulk-buying suggestions to help you cut down <br>your monthly expenses without compromising on<br> quality.</p>
+            </div>
+
+            <div class="blog-item">
+                <div class="item-title">
+                    <i class="fa-solid fa-circle-check"></i>
+                    <h3>Why Quick Delivery Makes Life Easier</h3>
+                </div>
+                <p>From last-minute grocery needs to daily essentials, <br>learn how fast delivery services help you save time,<br> reduce stress, and make your routine smoother.</p>
+            </div>
+
+            <div class="blog-item">
+                <div class="item-title">
+                    <i class="fa-solid fa-circle-check"></i>
+                    <h3>Behind the Scenes: How Our Delivery Works</h3>
+                </div>
+                <p>Go inside the process — from receiving your order to <br>packing, dispatching, and doorstep delivery. A transparent <br>look into how we deliver your items so quickly.</p>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="review-section container">
+    <div class="review-wrapper">
+        <div class="review-image">
+            <img src="{% static 'images/yellow.jpg' %}" alt="Our Team">
+        </div>
+
+        <div class="review-content">
+            <h4 class="review-label">Review</h4>
+            <div class="rating-row">
+                <i class="fa-solid fa-star"></i>
+                <span class="rating-number">4.8</span>
+            </div>
+            <p class="review-count">( 345 Reviews)</p>
+        </div>
+    </div>
+</section>
+{% include 'home/footer.html' %} 
